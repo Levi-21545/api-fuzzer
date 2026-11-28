@@ -130,7 +130,7 @@ menos que as variáveis indicadas abaixo sejam definidas.
 | VAmPI | [`run_vampi_pilot.sh`](scripts/experiments/run_vampi_pilot.sh) | Docker, `curl` e contrato em `$MOCK_ROOT/VAmPI` |
 | Spring Petclinic REST | [`run_petclinic_pilot.sh`](scripts/experiments/run_petclinic_pilot.sh) | Docker, `curl` e checkout em `$PETCLINIC_ROOT` |
 | OWASP crAPI | [`run_crapi_pilot.sh`](scripts/experiments/run_crapi_pilot.sh) | Docker Compose, `curl` e checkout em `$CRAPI_ROOT` |
-| RealWorld/Conduit | [`run_realworld_pilot.sh`](scripts/experiments/run_realworld_pilot.sh) | Docker Compose, `curl`, `jq`, contrato em `$REALWORLD_SPEC_ROOT`, backend em `$REALWORLD_BACKEND_ROOT` e imagem local congelada (abaixo) |
+| RealWorld/Conduit | [`run_realworld_pilot.sh`](scripts/experiments/run_realworld_pilot.sh) | Docker Compose, `curl`, `jq`, contrato em `$REALWORLD_SPEC_ROOT`, backend em `$REALWORLD_BACKEND_ROOT` no commit fixado e build local (abaixo) |
 | Meilisearch | [`run_meilisearch_experiment.sh`](scripts/experiments/run_meilisearch_experiment.sh) | Docker, `curl`, `jq`, `shasum` e acesso para baixar o contrato oficial fixado |
 
 Exemplo de uma run L2 identificada, usando a VAmPI:
@@ -159,7 +159,7 @@ dos artefatos. `HOST_PORT` também está disponível em VAmPI, Petclinic,
 RealWorld e Meilisearch; o runner da crAPI usa a porta 8888 definida por sua
 stack. Um diretório de run existente nunca é sobrescrito.
 
-### Imagens congeladas
+### Imagens e builds dos alvos
 
 Petclinic, VAmPI e Meilisearch usam referências por digest. Na crAPI,
 [`crapi-images.yaml`](scripts/experiments/crapi-images.yaml) complementa o
@@ -168,29 +168,43 @@ Compose original apenas com as nove imagens usadas pelo runner e a plataforma
 é iniciado pelo runner. Os digests preservam as imagens das verificações locais;
 não representam atualização das aplicações.
 
-O RealWorld reutiliza a imagem **arm64** da auditoria de 04/09/2026, construída
-do backend `04ef47ced437ee8795a13bdcbc2eff2be19e33bd`:
-`sha256:3bb0bcd5f84c18a7ee6c71df24534cc6c0dbc7e36a202137eefc25b0d2c4878a`.
-O runner exige essa imagem local e esse commit do checkout, fixa o PostgreSQL
-por digest e não executa build. As imagens efetivas são registradas em
-`data/target_images.json` em cada campanha.
+#### RealWorld
 
-A imagem pode ser preservada e restaurada sem uma nova resolução de dependências:
+O backend do RealWorld não tem imagem publicada. Ele é construído uma vez, a
+partir do checkout `realworld-django-ninja` no commit `04ef47c`, e todas as
+repetições usam essa mesma imagem. O runner não faz build.
 
 ```bash
-mkdir -p output/frozen-images
-# Executar uma vez, sem sobrescrever um arquivo já preservado.
-docker image save --output output/frozen-images/realworld-3bb0bcd5f84c.tar \
-  sha256:3bb0bcd5f84c18a7ee6c71df24534cc6c0dbc7e36a202137eefc25b0d2c4878a
-docker image load --input output/frozen-images/realworld-3bb0bcd5f84c.tar
+export REALWORLD_BACKEND_ROOT="${REALWORLD_BACKEND_ROOT:-../mock-projects/realworld-django-ninja}"
+test "$(git -C "$REALWORLD_BACKEND_ROOT" rev-parse HEAD)" = \
+  04ef47ced437ee8795a13bdcbc2eff2be19e33bd
+test -z "$(git -C "$REALWORLD_BACKEND_ROOT" status --porcelain)"
+
+docker build \
+  --tag api-fuzzer-realworld:04ef47c \
+  --label org.opencontainers.image.revision=04ef47ced437ee8795a13bdcbc2eff2be19e33bd \
+  "$REALWORLD_BACKEND_ROOT"
 ```
 
-Esse arquivo é local e ignorado pelo Git; não acompanha o clone do repositório.
-Sem ele ou a imagem já carregada, a execução do RealWorld é bloqueada. Um build
-novo pode resolver dependências diferentes e não substitui silenciosamente a
-imagem congelada. Disponibilizar o arquivo para reprodução externa e garantir
-um rebuild idêntico são questões distintas; este procedimento garante somente
-a reutilização do mesmo executável nas campanhas locais.
+O runner exige a tag `api-fuzzer-realworld:04ef47c` com esse rótulo de commit,
+resolve a tag para o ID da imagem antes de subir o alvo e grava esse ID em
+`inputs.target_image` do manifesto e em `data/target_images.json`. Se a imagem
+for reconstruída entre repetições, o ID muda e `analyze_final.py` recusa a
+campanha por metadados divergentes.
+
+O Dockerfile do backend parte de `python:3.12-slim-bookworm` e instala as
+dependências sem versões fixas, então cada build pode gerar um executável
+diferente:
+
+| | Imagem | Python | Construída em |
+|---|---|---|---|
+| Coleta publicada | `sha256:3bb0bcd5f84c…` | 3.12.14 | 04/09/2026 |
+| Build novo | ID registrado em cada campanha | o da época do build | data do build |
+
+A imagem da coleta publicada não está mais disponível. Campanhas com um build
+novo são uma coleta nova, não uma reexecução da publicada; a análise publicada
+continua verificável sem as aplicações (ver
+[`experiments/tcc-2026/final/README.md`](experiments/tcc-2026/final/README.md)).
 
 ## Artefatos e pós-processamento
 

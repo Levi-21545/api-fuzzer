@@ -14,9 +14,9 @@ SPEC_ROOT="$(cd -- "${SPEC_ROOT}" && pwd)"
 BACKEND_ROOT="$(cd -- "${BACKEND_ROOT}" && pwd)"
 SCHEMA="${SPEC_ROOT}/specs/api/openapi.yml"
 COMPOSE_FILE="${BACKEND_ROOT}/docker-compose.yml"
-# Preserve the executable from the 2026-09-04 audit, not a new dependency solve.
-BACKEND_IMAGE="sha256:3bb0bcd5f84c18a7ee6c71df24534cc6c0dbc7e36a202137eefc25b0d2c4878a"
 BACKEND_SOURCE_COMMIT="04ef47ced437ee8795a13bdcbc2eff2be19e33bd"
+# Built once from the pinned checkout (see README); never built by this runner.
+BACKEND_IMAGE_TAG="api-fuzzer-realworld:04ef47c"
 DATABASE_IMAGE="postgres@sha256:4ef4dbc939d61acea57712655ddb4b4ab27419c913f94cca0cd57cb3ea3c2280"
 
 PORT="${HOST_PORT:-18080}"
@@ -53,11 +53,18 @@ fi
 SPEC_COMMIT="$(git -C "${SPEC_ROOT}" rev-parse HEAD)"
 BACKEND_COMMIT="$(git -C "${BACKEND_ROOT}" rev-parse HEAD)"
 if [[ "${BACKEND_COMMIT}" != "${BACKEND_SOURCE_COMMIT}" ]]; then
-  echo "RealWorld checkout must match frozen source ${BACKEND_SOURCE_COMMIT}." >&2
+  echo "RealWorld checkout must match pinned source ${BACKEND_SOURCE_COMMIT}." >&2
   exit 1
 fi
-if ! docker image inspect "${BACKEND_IMAGE}" >/dev/null 2>&1; then
-  echo "Frozen RealWorld image missing: ${BACKEND_IMAGE}. Load its saved archive; see README." >&2
+# Resolve the tag once: the run uses and records the immutable image ID.
+BACKEND_IMAGE="$(docker image inspect --format '{{.Id}}' "${BACKEND_IMAGE_TAG}" 2>/dev/null)" || {
+  echo "RealWorld image missing: ${BACKEND_IMAGE_TAG}. Build it from the pinned checkout; see README." >&2
+  exit 1
+}
+IMAGE_REVISION="$(docker image inspect \
+  --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "${BACKEND_IMAGE}")"
+if [[ "${IMAGE_REVISION}" != "${BACKEND_SOURCE_COMMIT}" ]]; then
+  echo "${BACKEND_IMAGE_TAG} is not labeled as built from ${BACKEND_SOURCE_COMMIT}; see README." >&2
   exit 1
 fi
 
@@ -69,7 +76,7 @@ AUTH_RESULT="${TEMP_DIR}/authentication.json"
 LOGIN_RESPONSE="${TEMP_DIR}/login.json"
 PHASE="environment_check"
 
-# Reuse the frozen image and remove the source bind mount and build definition.
+# Run the prebuilt image; drop the source bind mount and build definition.
 cat >"${OVERRIDE_FILE}" <<EOF
 services:
   realword-app:
@@ -148,7 +155,7 @@ if [[ "${db_ready}" -ne 1 ]]; then
 fi
 
 PHASE="application_start"
-echo "Starting frozen RealWorld at ${BASE_URL}"
+echo "Starting RealWorld ${BACKEND_IMAGE} at ${BASE_URL}"
 compose up --detach --no-build realword-app >>"${BOOTSTRAP_LOG}" 2>&1
 
 ready=0
