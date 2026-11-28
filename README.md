@@ -286,6 +286,33 @@ Depois, abra `http://127.0.0.1:8765/`. O [README do visualizador](viewer/README.
 traz o mapa das telas, o significado de cada contagem e as opções para incluir
 campanhas locais.
 
+### Montar um pacote
+
+[`build_package.py`](scripts/experiments/build_package.py) junta campanhas
+quaisquer, feitas pelo CLI ou pelos runners, num pacote que o visualizador abre
+com os agregados por API. Recebe o destino e as pastas das campanhas (ou pastas
+que as contenham):
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/experiments/build_package.py \
+  output/packages/meu-pacote output/vampi-r1 output/vampi-r2 output/realworld-r1
+```
+
+| Regra | Motivo |
+|---|---|
+| a API de cada campanha é o `target_id` do manifesto (no CLI, `--target-id` ou o nome do contrato) | agrupar as campanhas |
+| campanhas da mesma API têm `--run-number` distintos | numerar a presença dos IDs semânticos |
+| campanhas da mesma API têm o mesmo contrato, alvo e configuração | comparar as repetições |
+| todas vêm do mesmo commit do fuzzer, sem alterações locais | proveniência |
+
+Nível, orçamento e quantidade de campanhas são livres. O pacote não traz
+`results.md`; o pacote do artigo continua sendo gerado e validado por
+`analyze_final.py`, que exige o protocolo final.
+
+```bash
+python3 viewer/serve.py --root output/packages
+```
+
 ## Estrutura do código
 
 - `src/fuzzer/parser/`: interpretação do contrato OpenAPI;

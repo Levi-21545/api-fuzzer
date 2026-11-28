@@ -137,19 +137,28 @@ def artifact_hashes(run_dir: Path, manifest: dict[str, Any]) -> dict[str, str]:
 
 
 def check_manifest(
-    run_dir: Path, manifest: dict[str, Any], api: str, commit: str
+    run_dir: Path,
+    manifest: dict[str, Any],
+    api: str,
+    commit: str,
+    final_protocol: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Check identity, completion, frozen commit, configuration, and provenance."""
+    """Check identity, completion, frozen commit, configuration, and provenance.
+
+    Without `final_protocol`, any run number, configuration and target image
+    are accepted; the remaining checks are the same.
+    """
     if manifest.get("target_id") != api or manifest.get("run_id") != run_dir.name:
         raise InvalidCampaign(f"{run_dir}: target or run identity mismatch")
     number = manifest.get("run_number")
-    if (
-        not isinstance(number, int)
-        or isinstance(number, bool)
-        or number not in range(1, RUN_COUNT + 1)
-    ):
+    integer = isinstance(number, int) and not isinstance(number, bool)
+    if final_protocol and (not integer or number not in range(1, RUN_COUNT + 1)):
         raise InvalidCampaign(
             f"{run_dir}: run_number must be between 1 and {RUN_COUNT}"
+        )
+    if not integer:
+        raise InvalidCampaign(
+            f"{run_dir}: run_number is required (fuzzer option --run-number)"
         )
     if manifest.get("status") != "completed" or manifest.get("error") is not None:
         raise InvalidCampaign(f"{run_dir}: run is not completed cleanly")
@@ -162,7 +171,9 @@ def check_manifest(
     if git_state.get("commit") != commit or git_state.get("dirty") is not False:
         raise InvalidCampaign(f"{run_dir}: expected clean commit {commit}")
     config = require_dict(fuzzer.get("configuration"), f"{run_dir}: configuration")
-    if any(config.get(key) != value for key, value in REQUIRED_CONFIGURATION.items()):
+    if final_protocol and any(
+        config.get(key) != value for key, value in REQUIRED_CONFIGURATION.items()
+    ):
         raise InvalidCampaign(f"{run_dir}: required configuration mismatch")
 
     postprocessing = require_dict(
@@ -173,7 +184,9 @@ def check_manifest(
     )
     if deduplication.get("status") != "completed":
         raise InvalidCampaign(f"{run_dir}: deduplication is not completed")
-    if not inputs.get("schema_sha256") or not inputs.get("target_image"):
+    if not inputs.get("schema_sha256") or (
+        final_protocol and not inputs.get("target_image")
+    ):
         raise InvalidCampaign(f"{run_dir}: missing target provenance")
     if not fuzzer.get("source_tree_sha256"):
         raise InvalidCampaign(f"{run_dir}: missing source provenance")
@@ -318,9 +331,13 @@ def check_signatures(
             raise InvalidCampaign(f"{run_dir}: signature differs from representative")
 
 
-def validate_run(run_dir: Path, api: str, commit: str) -> dict[str, Any]:
+def validate_run(
+    run_dir: Path, api: str, commit: str, final_protocol: bool = True
+) -> dict[str, Any]:
     manifest = require_dict(read_json(run_dir / "run_manifest.json"), "manifest")
-    inputs, config, deduplication = check_manifest(run_dir, manifest, api, commit)
+    inputs, config, deduplication = check_manifest(
+        run_dir, manifest, api, commit, final_protocol
+    )
     hashes = artifact_hashes(run_dir, manifest)
     total_operations, supported_operations = count_operations(run_dir, inputs)
 
@@ -374,21 +391,30 @@ def validate_api(api: str, run_dirs: list[Path], commit: str) -> list[dict[str, 
     return check_campaign(api, [validate_run(path, api, commit) for path in run_dirs])
 
 
-def check_campaign(api: str, runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Check numbering and shared metadata across already validated runs."""
-    if len(runs) != RUN_COUNT:
-        raise InvalidCampaign(
-            f"{api}: expected exactly {RUN_COUNT} runs, found {len(runs)}"
-        )
+def check_campaign(
+    api: str, runs: list[dict[str, Any]], final_protocol: bool = True
+) -> list[dict[str, Any]]:
+    """Check numbering and shared metadata across already validated runs.
+
+    Without `final_protocol`, any number of runs with distinct run numbers is
+    accepted, and the runs may come from different experiments.
+    """
     numbers = [run["manifest"]["run_number"] for run in runs]
-    if sorted(numbers) != list(range(1, RUN_COUNT + 1)):
-        raise InvalidCampaign(
-            f"{api}: repetitions must be numbered 1 through {RUN_COUNT}"
-        )
+    if final_protocol:
+        if len(runs) != RUN_COUNT:
+            raise InvalidCampaign(
+                f"{api}: expected exactly {RUN_COUNT} runs, found {len(runs)}"
+            )
+        if sorted(numbers) != list(range(1, RUN_COUNT + 1)):
+            raise InvalidCampaign(
+                f"{api}: repetitions must be numbered 1 through {RUN_COUNT}"
+            )
+    elif not runs or len(set(numbers)) != len(numbers):
+        raise InvalidCampaign(f"{api}: runs need distinct run numbers")
     runs.sort(key=lambda run: run["manifest"]["run_number"])
     versions = {
         (
-            run["manifest"].get("experiment_id"),
+            run["manifest"].get("experiment_id") if final_protocol else None,
             run["manifest"]["target_id"],
             run["manifest"]["inputs"].get("schema_sha256"),
             run["manifest"]["inputs"].get("target_image"),

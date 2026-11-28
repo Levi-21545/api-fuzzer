@@ -660,3 +660,74 @@ def test_documents_explain_configuration_and_fis_grouping():
         summaries["meilisearch"][field] = 0
     note = "\n".join(documents.fis_grouping_note(summaries, ["meilisearch"]))
     assert "Isso ocorreu" not in note and "mudam de faixa" not in note
+
+
+def build_package_module():
+    path = Path(__file__).resolve().parents[1] / "scripts/experiments/build_package.py"
+    spec = importlib.util.spec_from_file_location("build_package", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_free_package_accepts_any_apis_runs_and_configuration(tmp_path, capsys):
+    source = tmp_path / "runs"
+    for api in ("alpha", "beta"):
+        for number in (1, 2, 3):
+            run_dir = make_run(source, api, number)
+            edit_json(
+                run_dir / "run_manifest.json",
+                lambda m: (
+                    m["fuzzer"]["configuration"].update(level=0),
+                    m["inputs"].update(target_image=None),
+                    m.update(experiment_id=f"exp-{number}"),
+                ),
+            )
+    destination = tmp_path / "package"
+
+    assert build_package_module().main([str(destination), str(source)]) == 0
+    assert "alpha: 3 runs" in capsys.readouterr().out
+    analysis_file = json.loads((destination / "final-analysis.json").read_text())
+    provenance = json.loads((destination / "provenance-index.json").read_text())
+    assert set(analysis_file) == {"alpha", "beta"}
+    assert analysis_file["alpha"]["presence_frequency"] == {"1": 0, "2": 0, "3": 1}
+    assert analysis_file["alpha"]["reobserved_at_least_four_ratio"] == 0
+    assert provenance["campaign_commit"] == "expected"
+    assert len(provenance["runs"]) == 6
+    assert (destination / "assinaturas.csv").read_text().startswith("api,")
+    assert (destination / "alpha/run-1/run_manifest.json").is_file()
+
+
+def test_free_package_takes_single_run_directories(tmp_path):
+    run_dir = make_run(tmp_path / "runs", "alpha", 0)
+    destination = tmp_path / "package"
+    assert build_package_module().main([str(destination), str(run_dir)]) == 0
+    assert json.loads((destination / "final-analysis.json").read_text())["alpha"][
+        "run_ids"
+    ] == ["run-0"]
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda m: m["fuzzer"]["git"].update(dirty=True), "expected clean commit"),
+        (lambda m: m["fuzzer"]["git"].update(commit="other"), "different fuzzer"),
+        (lambda m: m.update(run_number=1), "distinct run numbers"),
+        (lambda m: m.update(run_number=None), "--run-number"),
+        (
+            lambda m: m["fuzzer"]["configuration"].update(level=1),
+            "configuration differs",
+        ),
+    ],
+    ids=["dirty", "commit", "run-number", "no-run-number", "configuration"],
+)
+def test_free_package_keeps_integrity_rules(tmp_path, capsys, change, message):
+    source = tmp_path / "runs"
+    make_run(source, "alpha", 1)
+    second = make_run(source, "alpha", 2)
+    edit_json(second / "run_manifest.json", change)
+    destination = tmp_path / "package"
+
+    assert build_package_module().main([str(destination), str(source)]) == 1
+    assert message in capsys.readouterr().err
+    assert not destination.exists()

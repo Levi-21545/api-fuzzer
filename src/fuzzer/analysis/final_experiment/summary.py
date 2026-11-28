@@ -11,7 +11,7 @@ from typing import Any
 
 from fuzzer.analysis.deduplication import EXPECTED_CLASSIFICATION
 
-from .protocol import InvalidCampaign, RUN_COUNT
+from .protocol import InvalidCampaign
 
 SCIENTIFIC_FIELDS = (
     "api_id",
@@ -207,8 +207,11 @@ def summarize(api: str, runs: list[dict[str, Any]]) -> dict[str, Any]:
         "candidate_by_classification": dict(sorted(classifications.items())),
         "deduplication_reduction": (raw - unique_count) / raw if raw else 0.0,
         "signature_union": union,
-        "presence_frequency": {str(n): frequencies[n] for n in range(1, RUN_COUNT + 1)},
-        "reobserved_at_least_four_ratio": (frequencies[4] + frequencies[5]) / union
+        "presence_frequency": {str(n): frequencies[n] for n in range(1, len(runs) + 1)},
+        "reobserved_at_least_four_ratio": sum(
+            count for presence, count in frequencies.items() if presence >= 4
+        )
+        / union
         if union
         else None,
         "observed_once_ratio": frequencies[1] / union if union else None,
@@ -240,7 +243,7 @@ def summarize(api: str, runs: list[dict[str, Any]]) -> dict[str, Any]:
             }
             for key in sorted(observations)
         },
-        # check_campaign guarantees the five runs share one configuration.
+        # check_campaign guarantees the runs share one configuration.
         "configuration": runs[0]["configuration"] if runs else None,
     }
 
