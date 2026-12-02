@@ -231,7 +231,7 @@ def build_sources(args: argparse.Namespace) -> list[Source]:
     sources = [Source("experiments/ do repositório", repo / "experiments")]
     if args.include_output:
         sources.append(
-            Source("output/experiments/ (local)", repo / "output" / "experiments")
+            Source("output/ (local)", repo / "output")
         )
     for extra in args.root:
         path = Path(extra).expanduser().resolve()
@@ -249,7 +249,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--include-output",
         action="store_true",
-        help="também procura em <repo>/output/experiments",
+        help="também procura em <repo>/output (campanhas e pacotes)",
     )
     parser.add_argument(
         "--root",

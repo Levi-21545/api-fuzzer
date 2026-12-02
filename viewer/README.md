@@ -21,7 +21,7 @@ Depois, abra `http://127.0.0.1:8765/`.
 
 | Opção | Efeito |
 |---|---|
-| `--include-output` | também procura campanhas locais em `output/experiments/` |
+| `--include-output` | também procura campanhas e pacotes locais em `output/` |
 | `--root PATH` | procura também neste diretório (repetível), por exemplo a saída de uma run do CLI |
 | `--repo PATH` | usa outro checkout do api-fuzzer (padrão: o diretório acima de `viewer/`) |
 | `--port N` | porta local (padrão 8765) |

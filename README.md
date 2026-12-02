@@ -310,7 +310,7 @@ Nível, orçamento e quantidade de campanhas são livres. O pacote não traz
 `analyze_final.py`, que exige o protocolo final.
 
 ```bash
-python3 viewer/serve.py --root output/packages
+python3 viewer/serve.py --include-output
 ```
 
 ## Estrutura do código
