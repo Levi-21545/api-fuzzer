@@ -82,36 +82,93 @@ campanhas com runners exigem Docker e dependências próprias das aplicações-a
 
 ## Execução direta pelo CLI
 
-O CLI pressupõe que a API já esteja disponível. Ele não provisiona nem remove
-o alvo:
+```text
+python -m fuzzer.main CONTRATO [opções]
+```
+
+`CONTRATO` é o caminho do OpenAPI 3 em YAML. O CLI não sobe nem derruba a
+API: ela precisa estar no ar antes.
 
 ```bash
-python -m fuzzer.main contrato.yaml \
+python -m fuzzer.main openapi.yml --base-url http://127.0.0.1:8000 --all
+```
+
+Exemplo com mais casos, uma requisição por vez:
+
+```bash
+python -m fuzzer.main openapi.yml \
   --base-url http://127.0.0.1:8000 \
+  --all \
   --level 2 \
   --max 20 \
   --max-pairs 10 \
   --concurrency 1 \
   --delay 250 \
-  --timeout 10 \
-  --all
+  --timeout 10
 ```
 
-Os níveis controlam a geração:
+### Alvo e seleção
 
-- `--level 0`: executa somente o caso-base compatível com o contrato;
-- `--level 1`: preserva o caso-base e adiciona mutações isoladas;
-- `--level 2`: preserva L0/L1 e adiciona pares de mutações compatíveis.
+| Opção | Padrão | Efeito |
+|---|---|---|
+| `--base-url URL` | 1º `servers` do contrato | URL da API testada |
+| `--all` | desligado | Todas as operações do contrato |
+| `--limit N` | 10 | Primeiras N operações (ignorado com `--all`) |
+| `--path GLOB` | — | Só caminhos que casam com o glob, ex. `/users/*` |
+| `--exclude-path GLOB` | — | Remove caminhos; pode repetir |
 
-A seleção de operações pode ser feita com `--all`, `--limit`, `--path` e
-`--exclude-path`. Sem uma dessas opções, são selecionadas até dez operações.
-`--max` limita as mutações isoladas por payload e `--max-pairs` limita os pares
-adicionais de L2.
+Sem `--all`, `--limit` ou `--path`, só as 10 primeiras operações rodam.
+Use `--exclude-path` para rotas destrutivas, como as que reiniciam o banco.
 
-Para autenticação, `--auth arquivo.yaml` injeta credenciais estáticas ou obtidas
-por login; `--auto-auth` tenta localizar registro e login no contrato; e
-`--auth-probe` testa operações protegidas sem credencial e com credencial
-inválida. Cabeçalhos e tokens são redigidos antes da persistência.
+### Geração
+
+| Opção | Padrão | Efeito |
+|---|---|---|
+| `--level 0` | | Só o caso-base válido pelo contrato |
+| `--level 1` | ✓ | Caso-base + uma mutação por requisição |
+| `--level 2` | | Nível 1 + pares de mutações compatíveis |
+| `--max N` | 10 | Máximo de mutações isoladas por payload |
+| `--max-pairs N` | 10 | Máximo de pares por payload (só nível 2) |
+
+Os limites são tetos: o contrato define quantas mutações existem. Em
+contratos pequenos, aumentá-los pode não gerar nenhum caso novo.
+
+### Execução
+
+| Opção | Padrão | Efeito |
+|---|---|---|
+| `--concurrency N` | 5 | Requisições simultâneas |
+| `--delay MS` | 0 | Pausa entre requisições, em milissegundos |
+| `--timeout S` | 10 | Tempo limite de cada requisição, em segundos |
+
+Concorrência alta pode gerar 5xx por sobrecarga, que não são defeito do
+contrato. Para resultados comparáveis, use `--concurrency 1`.
+
+### Autenticação
+
+| Opção | Efeito |
+|---|---|
+| `--auth arquivo.yaml` | Injeta cabeçalhos fixos ou obtidos por uma requisição de login |
+| `--auto-auth` | Acha `register`/`signup` e `login`/`signin`/`token` no contrato, cria um usuário aleatório e usa o token devolvido |
+| `--auth-probe` | Repete cada operação protegida sem token e com token inválido |
+
+[`auth.yaml`](auth.yaml) traz os dois formatos aceitos por `--auth`.
+`--auth-probe` só tem efeito quando há credencial (`--auth` ou `--auto-auth`).
+Tokens e cabeçalhos de autenticação são redigidos antes de gravar.
+
+### Saída
+
+| Opção | Padrão | Efeito |
+|---|---|---|
+| `--output-dir DIR` | `output` | Pasta onde a run é criada |
+| `--run-id ID` | data e hora | Nome da pasta da run; não pode existir |
+| `--experiment-id ID` | — | Agrupa runs de um mesmo experimento no manifesto |
+| `--target-id ID` | nome do contrato | Nome da aplicação no manifesto e no visualizador |
+| `--run-number N` | — | Número da repetição; exigido para montar pacotes |
+| `--no-deduplicate` | desligado | Pula a deduplicação ao final |
+
+O resultado fica em `DIR/ID/` (ver [Artefatos](#artefatos-e-pós-processamento)).
+`python -m fuzzer.main --help` lista as mesmas opções.
 
 ## Reprodução por runners
 
