@@ -1,0 +1,190 @@
+{
+  "email_check": {
+    "group invalid_credential 403 undocumented": {
+      "computed": 84,
+      "email": 84
+    },
+    "group invalid_mutation 400 undocumented": {
+      "computed": 32,
+      "email": 32
+    },
+    "medium": {
+      "computed": 6,
+      "email": 6
+    },
+    "medium fis": {
+      "computed": 4,
+      "email": 4
+    },
+    "rater_a agrees with fis": {
+      "computed": 120,
+      "email": 120
+    },
+    "rater_b MEDIUM": {
+      "computed": 89,
+      "email": 89
+    },
+    "rater_b agrees with fis": {
+      "computed": 36,
+      "email": 36
+    },
+    "rater_c agrees with fis": {
+      "computed": 119,
+      "email": 119
+    },
+    "same priority among unanimously supported": {
+      "computed": 35,
+      "email": 35
+    },
+    "supported": {
+      "computed": 122,
+      "email": 122
+    },
+    "supported all_low": {
+      "computed": 116,
+      "email": 116
+    },
+    "supported fis": {
+      "computed": 120,
+      "email": 120
+    },
+    "supported status_only": {
+      "computed": 4,
+      "email": 4
+    },
+    "unanimously supported": {
+      "computed": 120,
+      "email": 120
+    },
+    "without_credential": {
+      "computed": 38,
+      "email": 38
+    },
+    "without_credential fis": {
+      "computed": 36,
+      "email": 36
+    },
+    "without_credential status_only": {
+      "computed": 4,
+      "email": 4
+    }
+  },
+  "groups": {
+    "baseline 200 documented": {
+      "all_low": 0,
+      "families": 1,
+      "fis": 1,
+      "status_only": 0
+    },
+    "baseline 415 undocumented": {
+      "all_low": 0,
+      "families": 1,
+      "fis": 0,
+      "status_only": 1
+    },
+    "invalid_credential 403 undocumented": {
+      "all_low": 84,
+      "families": 84,
+      "fis": 84,
+      "status_only": 0
+    },
+    "invalid_mutation 200 documented": {
+      "all_low": 0,
+      "families": 1,
+      "fis": 1,
+      "status_only": 0
+    },
+    "invalid_mutation 400 undocumented": {
+      "all_low": 32,
+      "families": 32,
+      "fis": 32,
+      "status_only": 0
+    },
+    "valid_mutation 200 undocumented": {
+      "all_low": 0,
+      "families": 1,
+      "fis": 0,
+      "status_only": 1
+    },
+    "valid_mutation 400 undocumented": {
+      "all_low": 0,
+      "families": 2,
+      "fis": 2,
+      "status_only": 2
+    }
+  },
+  "human_check": {},
+  "inputs_sha256": {
+    "blind_families.json": "be6766230c3d8072f5971dcc5a8c5a9b653184f826359dd2d7f07249196ccd23",
+    "confirmatory_analysis.json": "350cb5d610e2fa706ea0a3ad87e08153e4566b135f60d38029d800cf7ace8cd4",
+    "consensus.json": "17474eeeb6297681e83503d55da2d08053a4a714f2c70ecb0cca7f122da2bd22",
+    "rater_a.json": "309d55b60633e52d9872c1d8b26021d50199a0336b61884d22983897213ffa4e",
+    "rater_b.json": "0ef91ae35013c9e5c0c882ff997bb5771414cd301cad44408d70c6b441933246",
+    "rater_c.json": "31a97e84aaaf70b26f7d4eba6516dc1c383e780f57effa54263bdf60b0e8f77d",
+    "rubric.md": "4fec8957eb391cd94a8a795d459888461d514bb51f8b063abfe888678bd84a9f"
+  },
+  "medium": {
+    "all_low": 0,
+    "families": 6,
+    "fis": 4,
+    "fis_wrong": [
+      {
+        "blind_id": "MCF-5cab0c8d7462",
+        "endpoint": "POST /export",
+        "fis": "LOW",
+        "review_context": "valid_mutation",
+        "status_code": 200,
+        "status_only": "MEDIUM"
+      },
+      {
+        "blind_id": "MCF-85e73349141a",
+        "endpoint": "PATCH /experimental-features",
+        "fis": "LOW",
+        "review_context": "baseline",
+        "status_code": 415,
+        "status_only": "MEDIUM"
+      }
+    ],
+    "status_only": 4
+  },
+  "raters": {
+    "rater_a": {
+      "agrees_with_fis": 120,
+      "priorities": {
+        "LOW": 116,
+        "MEDIUM": 5,
+        "None": 1
+      }
+    },
+    "rater_b": {
+      "agrees_with_fis": 36,
+      "priorities": {
+        "LOW": 32,
+        "MEDIUM": 89,
+        "None": 1
+      }
+    },
+    "rater_c": {
+      "agrees_with_fis": 119,
+      "priorities": {
+        "HIGH": 1,
+        "LOW": 116,
+        "MEDIUM": 5
+      }
+    }
+  },
+  "same_priority_among_unanimously_supported": 35,
+  "supported": {
+    "all_low": 116,
+    "families": 122,
+    "fis": 120,
+    "status_only": 4
+  },
+  "unanimously_supported": 120,
+  "without_credential": {
+    "all_low": 32,
+    "families": 38,
+    "fis": 36,
+    "status_only": 4
+  }
+}
