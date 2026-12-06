@@ -25,6 +25,7 @@ As 25 campanhas finais não passaram por essa avaliação; estão em
 | `meilisearch/private_family_map.json` | Liga cada ficha às assinaturas das cinco campanhas de onde ela veio. Os avaliadores não tiveram acesso a ele. |
 | `meilisearch/confirmatory_analysis.json` | Escore do FIS e da regra de status por família, matrizes de confusão e métricas. |
 | `meilisearch/supplementary_analysis.{py,json}` | Números complementares pedidos pela banca. Ver [abaixo](#números-complementares-do-meilisearch). |
+| `meilisearch/human_check.py` | Conferência humana às cegas. Ver [abaixo](#conferência-humana-às-cegas). |
 | `desenvolvimento/analysis.json` | Consenso, previsões e métricas da avaliação de desenvolvimento. |
 
 ## Refazer as contas
@@ -103,3 +104,63 @@ fazer a conferência humana não deve abri-lo antes de terminar.
 O script ignora, com aviso, conferências humanas sem `finished_at`. Ele recusa
 as que têm hash de fichas ou de rubrica diferente e as que não cobrem
 exatamente as 38 famílias.
+
+## Conferência humana às cegas
+
+`meilisearch/human_check.py` conduz uma classificação humana das mesmas fichas,
+para comparar com a referência dos modelos e com o FIS. Cada pessoa gera o
+próprio arquivo, sem ver as respostas das outras.
+
+### Famílias
+
+São as 38 famílias que a referência sustenta e que não são de credencial
+inválida. As 84 de credencial inválida ficam de fora porque são quase iguais
+entre si e concentram a diferença entre o FIS e a regra só-status.
+
+### Procedimento
+
+1. O programa mostra `rubric.md` e as instruções das fichas. A pessoa digita
+   `sim` para começar.
+2. As 38 fichas aparecem uma de cada vez, em ordem aleatória. A semente fica
+   gravada no arquivo.
+3. Cada ficha é o registro de `blind_families.json`, igual ao que os modelos
+   receberam. Não há escore, faixa, classificação do analisador nem voto de
+   outro avaliador.
+4. Para cada ficha, o programa pergunta:
+   - a validade: sustentada, não sustentada ou indeterminada;
+   - a prioridade (LOW, MEDIUM ou HIGH), só se a família for sustentada;
+   - a evidência que falta, só se for indeterminada;
+   - a confiança, de 0 a 100;
+   - uma justificativa curta, obrigatória.
+5. Cada resposta é gravada na hora e não pode ser alterada. Se o programa for
+   interrompido, o mesmo comando retoma da ficha seguinte.
+
+```bash
+python3 experiments/tcc-2026/fis-evaluation/meilisearch/human_check.py --rater NOME
+```
+
+O resultado vai para `meilisearch/human_rater_NOME.json`. `--output` grava em
+outro caminho. `--seed` fixa a ordem e só vale ao começar. Depois de concluir,
+`supplementary_analysis.py` inclui a conferência na chave `human_check`.
+
+### Arquivo gerado
+
+| Campo | Conteúdo |
+|---|---|
+| `rater` | Nome informado em `--rater` |
+| `selection` | Critério de escolha das 38 famílias |
+| `seed`, `order` | Semente e ordem em que as fichas apareceram |
+| `blind_families_sha256`, `rubric_sha256` | Hash das fichas e da rubrica mostradas |
+| `started_at`, `finished_at` | Início e fim, em UTC. `finished_at` fica nulo até a última resposta |
+| `ratings` | Uma resposta por ficha: `blind_id`, `validity`, `priority`, `confidence` (0 a 1), `rationale`, `missing_evidence` e `answered_at` |
+
+### Limites
+
+- A pessoa não vê as saídas, mas pode conhecer o FIS. É o caso do autor, que
+  desenhou as regras.
+- Quem for avaliar não deve abrir antes `consensus.json`,
+  `confirmatory_analysis.json`, `supplementary_analysis.json` nem os votos dos
+  modelos.
+- As 38 famílias foram escolhidas pela validade da referência. Quem avalia
+  sabe, por este texto, que os modelos consideraram todas sustentadas, mas
+  responde à validade mesmo assim.
