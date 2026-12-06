@@ -1,9 +1,11 @@
 # Avaliação do FIS (Etapa 1)
 
 Registros das duas avaliações de prioridade descritas no artigo. Nas duas,
-três instâncias do mesmo modelo de linguagem classificaram cada família sem
-ver a classificação do analisador nem o escore do FIS. Prevaleceu a maioria; as
-famílias sem maioria foram decididas por uma quarta instância.
+três instâncias de modelos de linguagem (GPT-5.6 Sol e GPT-5.6 Terra)
+classificaram cada família sem ver a classificação do analisador nem o escore
+do FIS. Prevaleceu a maioria; as famílias sem maioria foram decididas por uma
+quarta instância. A seção [Avaliadores](#avaliadores) diz qual modelo fez o
+quê.
 
 | Avaliação | Pasta | Famílias | Números do artigo |
 |---|---|---:|---|
@@ -18,6 +20,7 @@ As 25 campanhas finais não passaram por essa avaliação; estão em
 | Arquivo | Conteúdo |
 |---|---|
 | [`rubric.md`](rubric.md) | Critérios entregues aos avaliadores do Meilisearch, sem alterações. O `blind_families.json` citado nela é `meilisearch/blind_families.json`. |
+| [`mensagens-de-tarefa.md`](mensagens-de-tarefa.md) | Texto que cada instância recebeu ao ser acionada, incluindo os critérios do desenvolvimento. |
 | `*/blind_families.json` | Fichas que os avaliadores receberam: contrato, requisição (credenciais ocultadas) e resposta. |
 | `meilisearch/rater_{a,b,c}.json`, `desenvolvimento/family_rater_{a,b,c}.json` | Voto de cada instância: validade, prioridade, confiança e justificativa. |
 | `meilisearch/adjudication*.json`, `desenvolvimento/family_adjudication.json` | Famílias sem maioria e a decisão da quarta instância. |
@@ -45,6 +48,42 @@ A saída do último comando deve ser idêntica a `desenvolvimento/analysis.json`
 As campanhas do Meilisearch da Etapa 1 não foram preservadas; por isso, os
 escores do FIS desse conjunto estão em `confirmatory_analysis.json` como foram
 gravados.
+
+## Avaliadores
+
+Levantado dos logs locais do Codex das sessões de 01/08/2026. Os logs não
+foram publicados. O modelo de cada instância aparece duas vezes nesses logs, no
+pedido da sessão principal e no registro da própria instância, e as duas fontes
+coincidem. Horários de Brasília.
+
+| Avaliação | Papel | Arquivo de votos | Modelo | Início |
+|---|---|---|---|---|
+| Desenvolvimento | A | `family_rater_a.json` | GPT-5.6 Sol | 19:04 |
+| Desenvolvimento | B | `family_rater_b.json` | GPT-5.6 Terra | 19:04 |
+| Desenvolvimento | C | `family_rater_c.json` | GPT-5.6 Sol | 19:05 |
+| Desenvolvimento | Adjudicação | `family_adjudication.json` | GPT-5.6 Terra | 19:13 |
+| Meilisearch | A | `rater_a.json` | GPT-5.6 Terra | 22:40 |
+| Meilisearch | B | `rater_b.json` | GPT-5.6 Terra | 22:40 |
+| Meilisearch | C | `rater_c.json` | GPT-5.6 Sol | 22:40 |
+| Meilisearch | Adjudicação | `adjudication.json` | GPT-5.6 Sol | 22:47 |
+
+| Condição | Valor |
+|---|---|
+| Ferramenta | Codex; cada instância foi um sub-agente criado pela sessão principal |
+| Raciocínio | `high` em todas as instâncias |
+| Temperatura | Não definida; valor padrão da ferramenta |
+| Critérios e fichas | Meilisearch: `rubric.md` e `meilisearch/blind_families.json`; os logs mostram que as instâncias leram os dois. Desenvolvimento: os critérios estavam na própria mensagem de tarefa |
+| Mensagem de tarefa | Recuperada em 06/12/2026 e publicada em [`mensagens-de-tarefa.md`](mensagens-de-tarefa.md), com o método e a conferência |
+| Contexto no Meilisearch | Os avaliadores A, B e C não começaram do zero: reutilizaram as instâncias que haviam sido a adjudicação, o B e o C do desenvolvimento. A adjudicação do Meilisearch foi uma instância nova |
+| Isolamento | Os avaliadores não receberam os votos uns dos outros nem as saídas do FIS. A adjudicação do desenvolvimento recebeu os três votos de cada uma das sete famílias que decidiu; a do Meilisearch, só as fichas. Não há registro de que tenham lido o código do analisador, mas tinham permissão de leitura no repositório |
+
+No Meilisearch, o avaliador B não julgou ficha a ficha: gerou os 134 votos com
+um único comando `jq`, que atribui a prioridade conforme o contexto do teste e o
+status observado. Por isso ele deu `MEDIUM` às 84 famílias de credencial
+inválida.
+
+Versões anteriores do artigo citavam GPT-5.6 Luna nas duas avaliações; os logs
+mostram Sol e Terra. Votos, consenso e números não mudam.
 
 ## Números complementares do Meilisearch
 
