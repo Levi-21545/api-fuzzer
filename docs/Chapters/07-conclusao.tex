@@ -23,25 +23,31 @@ Os três objetivos específicos foram cumpridos nas condições avaliadas:
     \item \textbf{medir deduplicação e avaliar prioridade:} o agrupamento reduziu 4.000
     achados brutos a 2.460 assinaturas estritas (38,5\%). Na Etapa 1, o FIS
     revisado concordou com a referência cega em 120 de 122 famílias do
-    Meilisearch, contra 4 da linha de base baseada somente no status.
+    Meilisearch, contra 116 de uma classificação constante em \texttt{LOW} e
+    4 da linha de base baseada somente no status; nas 6 famílias
+    \texttt{MEDIUM}, acertou 4, como a linha de base.
 \end{itemize}
 
 Em resposta à pergunta de pesquisa, as contribuições são o fluxo rastreável
 do contrato até o achado, o agrupamento que reduz o volume para triagem e a
 prioridade \textit{fuzzy} com regras legíveis. A avaliação no Meilisearch
-mostrou que os critérios de prioridade também foram reproduzidos em uma API
-fora do desenvolvimento.
+mostrou que o FIS se manteve consistente com os critérios de prioridade em uma
+API fora do desenvolvimento, sobretudo ao não elevar rejeições seguras. Ela
+não mede a qualidade da priorização, pois os critérios da referência são os
+mesmos que orientaram a revisão do modelo.
 
 As limitações são o número de aplicações, os recortes dos contratos e o
 subconjunto de OpenAPI suportado. O contrato cobre apenas o comportamento
 descrito na interface, e a ferramenta não resolve dependências gerais entre
-operações com estado. A referência de prioridade veio de instâncias de um
-mesmo modelo de linguagem, sem famílias \texttt{HIGH} no Meilisearch; na
-coleta final, os escores são apenas descritivos. Os resultados não confirmam
+operações com estado. A referência de prioridade veio de modelos de
+linguagem da mesma família, com baixa concordância na faixa e sem famílias
+\texttt{HIGH} no Meilisearch, e a conferência humana foi feita só pelo autor;
+na coleta final, os escores são apenas descritivos. Os resultados não confirmam
 vulnerabilidades nem estimam impacto real.
 
 Os trabalhos futuros decorrem desses limites. A referência produzida por
-modelo de linguagem exige avaliação por especialistas humanos. As dificuldades
+modelo de linguagem exige avaliação por especialistas humanos
+independentes. As dificuldades
 com estado, como as observadas na crAPI, pedem tratamento de dependências entre
 operações e de identificadores dinâmicos. A cobertura parcial do contrato
 motiva suporte a mais recursos de OpenAPI. A ausência de comparação

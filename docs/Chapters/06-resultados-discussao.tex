@@ -65,11 +65,15 @@ As assinaturas foram agrupadas em 134 famílias. A referência final classificou
 receberam \texttt{LOW}, 6 receberam \texttt{MEDIUM} e nenhuma recebeu \texttt{HIGH}.
 
 O modelo revisado concordou com a referência em 120 das 122 famílias
-sustentadas; a linha de base baseada somente em status acertou 4. A diferença
-vem sobretudo das 116 famílias \texttt{LOW}: a linha de base atribuiu
-\texttt{MEDIUM} a todas, porque seus status não estavam documentados no
-contrato, o que também explica sua correlação negativa. A
-Tabela~\ref{tab:confirmacao-fis} apresenta as métricas nas classes observadas.
+sustentadas (98,4\%); a linha de base baseada somente em status acertou 4.
+As 116 famílias \texttt{LOW} da referência são de dois tipos: 84 respostas
+403 a credencial inválida e 32 respostas 400 a entrada inválida, todas com
+status não documentado. Nelas a API rejeitou o pedido corretamente, e a
+divergência está na documentação do contrato. Atribuir \texttt{LOW} a todas
+as famílias acertaria 116 (95,1\%); a linha de base erra as 116 por
+construção, o que também explica sua correlação negativa. A
+Tabela~\ref{tab:confirmacao-fis} apresenta as métricas nas classes observadas,
+e a Tabela~\ref{tab:recortes-fis}, os acertos por recorte.
 
 \begin{table}[H]
 \centering
@@ -86,12 +90,47 @@ Spearman & 0,9088 & -0,6981 \\ \hline
 \end{tabular}
 \end{table}
 
-Como 84 das 122 famílias sustentadas eram controles de credencial inválida, foi
-realizada uma análise sem esses casos. O modelo revisado permaneceu correto em
-36 de 38 famílias, contra 4 de 38 da linha de base. Os dois desacordos foram
-preservados: um caso-base de \texttt{PATCH /experimental-features} com status
-415 não documentado e uma mutação válida de \texttt{POST /export} que retornou
-200 quando o contrato documentava 202. O FIS não foi reajustado com esses casos.
+\begin{table}[H]
+\centering
+\caption{Acertos por recorte das famílias sustentadas do Meilisearch}
+\label{tab:recortes-fis}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+\textbf{Recorte} & \textbf{Famílias} & \textbf{FIS} & \textbf{Somente status} & \textbf{Classe majoritária} \\ \hline
+Todas & 122 & 120 & 4 & 116 \\ \hline
+Sem credencial inválida & 38 & 36 & 4 & 32 \\ \hline
+\texttt{MEDIUM} na referência & 6 & 4 & 4 & 0 \\ \hline
+\end{tabular}
+\end{table}
+
+Os métodos só se diferenciam nas 6 famílias \texttt{MEDIUM}. Nelas, o FIS e
+a linha de base acertaram 4 cada, mas não as mesmas. O FIS acertou os dois
+casos que o status não revela: uma entrada inválida aceita e uma resposta de
+sucesso fora do esquema. A linha de base acertou os dois casos em que o FIS
+errou, ambos com status não documentado: o 415 no caso-base de
+\texttt{PATCH /experimental-features} e o 200 de \texttt{POST /export}, cujo
+contrato documenta 202. O FIS não foi reajustado com esses casos.
+
+Portanto, os 120 acertos em 122 mostram que o FIS é consistente com os
+critérios escritos e deixou de elevar rejeições corretas, o principal erro do
+modelo inicial. Eles não mostram que o FIS acerta a faixa \texttt{MEDIUM}.
+
+A própria referência varia mais na faixa do que na validade. As três
+instâncias concordaram sobre a validade em 120 das 134 famílias, mas deram a
+mesma faixa a apenas 35 delas (29\%). A divergência vem sobretudo da
+instância B, que aplicou a todas as fichas uma única regra, pelo contexto do
+teste e pelo status, e atribuiu \texttt{MEDIUM} a 89 famílias, inclusive às
+84 de credencial inválida. Por isso, B concordou com o FIS em 36 das 122
+famílias sustentadas, enquanto A e C concordaram em 120 e 119. Como A e C
+concordaram entre si em 120, a maioria seguiu as duas.
+
+Na conferência humana, o autor atribuiu \texttt{LOW} a 37 das 38 famílias e
+coincidiu com a referência em 33. Nessas 33 famílias de consenso, o FIS
+acertou todas, a classe majoritária 32 e a linha de base nenhuma. As 5
+divergências são famílias que a referência classificou como \texttt{MEDIUM}
+e o autor como \texttt{LOW}; o FIS ficou com a referência em 3 e com o autor
+em 2. A faixa \texttt{MEDIUM} é, assim, onde os julgamentos mais divergem,
+tanto entre as instâncias quanto entre a referência e o avaliador humano.
 
 \subsection{Coleta Final nas Cinco Aplicações}\label{sec:coleta-final}
 
@@ -202,15 +241,17 @@ comportamento do modelo, sem medida de acerto.
 Na Etapa 1, o principal resultado foi explicar por que o modelo inicial não
 acrescentava nada ao status HTTP. A revisão passou a usar o contexto da
 requisição e a repetição das falhas para definir a prioridade técnica, e a
-validação no Meilisearch indica que essa mudança se manteve coerente em dados
-que não participaram do ajuste.
+validação no Meilisearch indica que o modelo revisado deixou de elevar
+rejeições seguras em dados que não participaram do ajuste. Nas famílias
+\texttt{MEDIUM}, poucas e menos consensuais, os dados não mostram vantagem
+sobre a linha de base.
 
-A referência também tem limites. No Meilisearch, as três instâncias deram a
-mesma resposta sobre a validade em 120 das 134 famílias, mas atribuíram a
-mesma faixa em apenas 35 dessas 120 (29\%). A faixa de prioridade é, portanto,
-a parte menos consensual da referência, e por isso o resultado depende da
-decisão por maioria. Além disso, a maioria das famílias eram controles de
-credencial inválida, e nenhuma recebeu \texttt{HIGH} na referência.
+A referência também tem limites. A faixa de prioridade é a parte menos
+consensual, a conferência humana foi feita pelo autor do FIS e cobre 38
+famílias, a maioria das famílias eram controles de credencial inválida, e
+nenhuma recebeu \texttt{HIGH}. Medir a qualidade da priorização exige
+avaliadores humanos independentes e mais famílias \texttt{MEDIUM} e
+\texttt{HIGH}.
 
 Na Etapa 2, todas as campanhas foram concluídas e a deduplicação reduziu os
 achados repetidos, mas a estabilidade variou entre aplicações. Os artefatos

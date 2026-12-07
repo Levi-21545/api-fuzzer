@@ -144,10 +144,17 @@ Para avaliar a prioridade na Etapa 1, foi construída uma referência
 independente do FIS. Cada família foi apresentada em uma ficha com o contrato,
 a requisição, a resposta e o número de repetições em que apareceu; a ficha
 omitia a classificação do analisador, o escore, a faixa e as regras do FIS.
-Três instâncias do modelo de linguagem GPT-5.6 Luna avaliaram as fichas em
-contextos separados, sem ver as avaliações umas das outras. Prevaleceu a
-decisão da maioria; quando não houve maioria, uma quarta instância do mesmo
-modelo decidiu, também sem acesso às avaliações anteriores ou ao FIS.
+Três instâncias de modelo de linguagem avaliaram as fichas em contextos
+separados, sem ver as avaliações umas das outras. Prevaleceu a decisão da
+maioria; quando não houve maioria, uma quarta instância decidiu, também sem
+acesso ao FIS. No Meilisearch, ela recebeu apenas as fichas; no
+desenvolvimento, recebeu também os votos das sete famílias que decidiu.
+
+As instâncias usaram os modelos GPT-5.6 Sol e GPT-5.6 Terra (identificadores
+\texttt{gpt-5.6-sol} e \texttt{gpt-5.6-terra}, sem \textit{snapshot} datado),
+descritos pela ferramenta como o modelo de fronteira e o intermediário da
+família. As execuções ocorreram em 01/08/2026 pelo Codex 0.146.0-alpha.9.2,
+com raciocínio \texttt{high} e temperatura padrão.
 
 Os critérios pedem primeiro uma decisão de validade. A família é
 \textbf{sustentada} quando os fatos permitem afirmar uma divergência técnica e
@@ -160,21 +167,27 @@ a \texttt{HIGH}. As duas avaliações usaram os mesmos níveis e a mesma decisã
 de validade; o texto dos critérios foi revisado para a validação no
 Meilisearch.
 
-Os critérios, as fichas, os votos das três instâncias, as adjudicações, o
-consenso e as métricas das duas avaliações estão publicados no repositório do
-projeto\footnote{\url{https://github.com/Levi-21545/api-fuzzer}}, em
+Os critérios, as mensagens de tarefa, o modelo de cada instância, as fichas,
+os votos, as adjudicações, o consenso, as métricas e a conferência humana
+estão publicados no repositório do projeto no Forge
+URI\footnote{\url{https://www.forge.uricer.edu.br/edersonszlachta/tcc-103495-levi};
+espelho em \url{https://github.com/Levi-21545/api-fuzzer}.}, em
 \path{experiments/tcc-2026/fis-evaluation/}.
 
-Como as quatro instâncias são do mesmo modelo, seus julgamentos são
-correlacionados, e a referência não substitui a avaliação de especialistas
-humanos. Os mesmos critérios também orientaram a revisão do FIS; por isso, a
-comparação mede quanto o modelo reproduz esses critérios em dados que ficaram
-fora do ajuste.
+As instâncias são de uma mesma família de modelos, e seus julgamentos são
+correlacionados. Além disso, os critérios descrevem em texto as mesmas
+decisões que orientaram a revisão do FIS, ainda que sem suas regras,
+parâmetros ou escores. Por isso, a comparação mede a consistência do FIS com
+esses critérios em dados que ficaram fora do ajuste, e não a qualidade da
+priorização em si.
 
 Na Etapa 1, o FIS é comparado com uma linha de base que usa apenas o desvio do
 status HTTP, a informação que dominava o modelo inicial: status documentado recebe
 \texttt{LOW}, status não documentado recebe \texttt{MEDIUM} e erro 5xx ou
-ausência de resposta recebe \texttt{HIGH}. As duas abordagens recebem as mesmas
+ausência de resposta recebe \texttt{HIGH}. Essa regra eleva toda rejeição
+não documentada, mesmo quando a API rejeitou corretamente. O FIS também é
+comparado com a classe majoritária, que atribui \texttt{LOW} a todas as
+famílias. As abordagens recebem as mesmas
 famílias como entrada, e cada família recebe o maior escore entre os seus
 membros, como em uma triagem. A análise registra a matriz de confusão, a
 acurácia, a acurácia balanceada (média da taxa de acerto de cada classe), o
@@ -185,6 +198,12 @@ prevista e a faixa de referência. No Meilisearch, o macro-F1 e a acurácia
 balanceada consideram apenas as classes presentes, pois a referência não teve
 famílias \texttt{HIGH}. Famílias indeterminadas são contadas à parte e ficam
 fora dessas métricas. Cada família entra uma única vez na comparação.
+
+Para conferir a referência, o autor classificou às cegas, com as mesmas
+fichas e critérios, as 38 famílias sustentadas do Meilisearch que não são de
+credencial inválida, sem ver as saídas do FIS nem os votos. Como o autor
+projetou o FIS, essa conferência não é independente; ela indica em quais
+famílias a referência e um avaliador humano concordam.
 
 Na Etapa 2, a coleta avalia execução, deduplicação e estabilidade. As
 prioridades são descritas sem métricas de acerto, pois essa etapa não tem
@@ -225,5 +244,5 @@ mas não representam todas as APIs REST; as conclusões valem para as
 aplicações, os contratos, as versões e as configurações avaliados. Por fim, o
 número de famílias e sua distribuição entre \texttt{LOW}, \texttt{MEDIUM} e
 \texttt{HIGH} limitam algumas métricas, a referência de prioridade veio de
-instâncias de um mesmo modelo de linguagem, e o trabalho não mede cobertura de
-código.
+modelos de linguagem da mesma família, a conferência humana foi feita só pelo
+autor, e o trabalho não mede cobertura de código.

@@ -120,12 +120,15 @@ contract, and groups equivalent responses. A Mamdani system calculates
 priorities through \textit{fuzzy} inference and records rules and decisions.
 The model was revised using four APIs and tested, with its rules and
 parameters fixed, on a fifth, Meilisearch. Priorities were compared with a
-reference produced blindly by three instances of the GPT-5.6 Luna language
-model. Initially, the model repeated the priority indicated by HTTP status.
-The revised model considers context, since accepting an input that should be
-rejected requires different attention from rejecting it. On Meilisearch, it
-assigned the same priority band as the reference to 120 of 122 groups of
-similar findings. A rule that considers only the status matched it in 4.
+reference produced blindly by language models, following written criteria
+that also guided the model's revision. Initially, the model repeated the
+priority indicated by HTTP status. The revised model considers context, since
+accepting an input that should be rejected requires different attention from
+rejecting it. On Meilisearch, it remained consistent with those criteria and
+stopped raising correct rejections, the main error of the initial version.
+This agreement measures consistency, not prioritization quality; in the
+medium band, the least consensual among raters, the model did not outperform
+a rule based only on the status.
 \end{abstract}
 
 \keywords{REST APIs, OpenAPI, Fuzzing, Contract Testing, Fuzzy Logic.}
@@ -143,13 +146,15 @@ e agrupa respostas equivalentes. Um sistema Mamdani calcula prioridades por
 inferência \textit{fuzzy} e registra regras e decisões. O modelo foi
 revisado com quatro APIs e testado, com regras e parâmetros fixados, em uma
 quinta, o Meilisearch. As prioridades foram comparadas com uma referência
-produzida às cegas por três instâncias do modelo de linguagem GPT-5.6 Luna.
-Inicialmente, o modelo repetia a prioridade indicada pelo status HTTP. O
-modelo revisado considera o contexto, pois aceitar uma entrada que deveria
-ser rejeitada exige atenção diferente de rejeitá-la. No Meilisearch, ele
-atribuiu a mesma faixa de prioridade que a referência a 120 de 122 grupos
-de achados semelhantes. Uma regra que considera apenas o status coincidiu
-em 4.
+produzida às cegas por modelos de linguagem, segundo critérios escritos que
+também orientaram a revisão do modelo. Inicialmente, o modelo repetia a
+prioridade indicada pelo status HTTP. O modelo revisado considera o contexto,
+pois aceitar uma entrada que deveria ser rejeitada exige atenção diferente de
+rejeitá-la. No Meilisearch, ele se manteve consistente com esses critérios e
+deixou de elevar rejeições corretas, o principal erro da versão inicial. Essa
+concordância mede consistência, e não a qualidade da priorização; na faixa
+intermediária, a menos consensual entre os avaliadores, o modelo não superou
+uma regra baseada apenas no status.
 \end{resumo}
 
 \palavraschave{APIs REST, OpenAPI, \textit{Fuzzing}, Teste de Contrato, Lógica \textit{Fuzzy}.}
