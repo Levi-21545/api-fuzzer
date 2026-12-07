@@ -173,6 +173,13 @@ def build(base: Path) -> dict:
                     for other, g in others.items()
                     if other != name
                 },
+                # Hits against the reference where the human agrees with it or not.
+                "agrees_with_reference": compare(
+                    [i for i in without_credential if h[i] == truth[i]]
+                ),
+                "disagrees_with_reference": compare(
+                    [i for i in without_credential if h[i] != truth[i]]
+                ),
             }
             for name, h in humans.items()
         },
@@ -219,6 +226,8 @@ def main() -> None:
         print(f"{flag:<8} {key:<45} e-mail {email:>3}  computed {computed}")
     for name, entry in result["human_check"].items():
         print(f"human {name}: {entry['agrees_with']}")
+        print(f"  where it agrees with the reference: {entry['agrees_with_reference']}")
+        print(f"  where it does not: {entry['disagrees_with_reference']}")
 
 
 if __name__ == "__main__":

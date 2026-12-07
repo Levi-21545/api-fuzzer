@@ -69,7 +69,8 @@ coincidem. Horários de Brasília.
 
 | Condição | Valor |
 |---|---|
-| Ferramenta | Codex; cada instância foi um sub-agente criado pela sessão principal |
+| Ferramenta | Codex 0.146.0-alpha.9.2; cada instância foi um sub-agente criado pela sessão principal |
+| Identificadores | `gpt-5.6-sol` e `gpt-5.6-terra`, sem *snapshot* datado. Na lista de modelos da ferramenta, Sol aparece como "Latest frontier agentic coding model" e Terra como "Balanced agentic coding model for everyday work" |
 | Raciocínio | `high` em todas as instâncias |
 | Temperatura | Não definida; valor padrão da ferramenta |
 | Critérios e fichas | Meilisearch: `rubric.md` e `meilisearch/blind_families.json`; os logs mostram que as instâncias leram os dois. Desenvolvimento: os critérios estavam na própria mensagem de tarefa |
@@ -107,18 +108,19 @@ Python e não executa o fuzzer nem o FIS.
 ### O que calcula
 
 Acerto é a prioridade igual à da referência. Prioridade nula (família que o
-avaliador não sustentou) nunca conta como acerto. "Tudo LOW" é a linha de base
-que prevê `LOW` para todas as famílias.
+avaliador não sustentou) nunca conta como acerto. A classe majoritária é a
+linha de base que prevê `LOW` para todas as famílias.
 
 | Chave do JSON | Conteúdo | Famílias |
 |---|---|---:|
-| `supported` | Acertos do FIS, da regra só-status e do tudo LOW | 122 sustentadas pela referência |
+| `supported` | Acertos do FIS, da regra só-status e da classe majoritária | 122 sustentadas pela referência |
 | `groups` | A mesma contagem por contexto, status e status documentado ou não | 122, separadas |
 | `without_credential` | A mesma contagem sem as famílias de credencial inválida | 38 |
 | `medium` | A mesma contagem nas famílias que a referência classificou como `MEDIUM`, e as que o FIS errou | 6 |
 | `raters` | Concordância de cada instância com o FIS e as prioridades que ela deu | 122 |
 | `unanimously_supported`, `same_priority_among_unanimously_supported` | Famílias que as três instâncias sustentaram e, entre elas, quantas receberam a mesma prioridade das três | 134 |
-| `human_check` | Concordância de cada pessoa com a referência, o FIS, a regra só-status, o tudo LOW, cada instância e as outras pessoas | 38 |
+| `human_check` | Concordância de cada pessoa com a referência, o FIS, as linhas de base, cada instância e as outras pessoas | 38 |
+| `human_check.*.agrees_with_reference`, `disagrees_with_reference` | Acertos do FIS e das linhas de base nas famílias em que a pessoa e a referência deram a mesma faixa, e nas demais | 38, separadas |
 | `email_check` | Cada número citado no e-mail ao lado do valor calculado | — |
 | `inputs_sha256` | Hash de cada arquivo lido | — |
 

@@ -124,6 +124,18 @@
         "reference": 33,
         "status_only": 1
       },
+      "agrees_with_reference": {
+        "all_low": 32,
+        "families": 33,
+        "fis": 33,
+        "status_only": 0
+      },
+      "disagrees_with_reference": {
+        "all_low": 0,
+        "families": 5,
+        "fis": 3,
+        "status_only": 4
+      },
       "priorities": {
         "LOW": 37,
         "MEDIUM": 1
