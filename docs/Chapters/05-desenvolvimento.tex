@@ -96,8 +96,7 @@ cada achado a partir de três entradas, todas no intervalo de 0 a 1:
 
 \begin{itemize}
     \item \textbf{contradição comportamental}: quanto a resposta contraria o
-    que se esperava do caso, com os valores da
-    Tabela~\ref{tab:entradas-fis};
+w    que se esperava do caso;
     \item \textbf{força da evidência}: 0,5 por padrão; passa a 1,0 quando a
     mesma assinatura reúne três ou mais respostas 5xx, ou sem resposta, a
     casos que não deveriam ser rejeitados;
@@ -106,30 +105,106 @@ cada achado a partir de três entradas, todas no intervalo de 0 a 1:
     2xx a uma requisição sem credencial.
 \end{itemize}
 
+A Tabela~\ref{tab:entradas-fis} lista as situações que o \textit{fuzzer}
+distingue. Para cada uma, traz o valor da contradição, o escore que o FIS
+calcula com essas entradas e a faixa correspondente. O escore depende apenas
+das entradas: a mesma situação recebe o mesmo escore em qualquer campanha e em
+qualquer API. A última coluna traz a faixa dada por uma tabela de regras sem
+lógica \textit{fuzzy}, usada na comparação da
+Seção~\ref{sec:validacao-meili}.
+
 \begin{table}[H]
 \centering
-\caption{Valor da contradição comportamental em cada situação}
+\caption{Saída do FIS e da tabela de regras em cada situação}
 \label{tab:entradas-fis}
-\small
-\begin{tabular}{|l|l|r|}
+\footnotesize
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{5.2cm}|r|r|l|l|}
 \hline
-\textbf{Caso} & \textbf{Resposta} & \textbf{Contradição} \\ \hline
-Qualquer & 5xx ou sem resposta & 1,0 \\ \hline
-\multirow{2}{*}{Deveria ser rejeitado\textsuperscript{a}} & 2xx (aceito) & 0,7 \\ \cline{2-3}
- & rejeitado & 0,15 \\ \hline
-\multirow{5}{*}{Válido} & 2xx com corpo fora do esquema & 0,65 \\ \cline{2-3}
- & 2xx não documentado & 0,25 \\ \cline{2-3}
- & 2xx documentado e corpo conforme & 0,0 \\ \cline{2-3}
- & 400 não documentado, em operação com corpo & 0,6 \\ \cline{2-3}
- & outros 3xx e 4xx & 0,2 \\ \hline
-\multicolumn{3}{l}{\footnotesize \textsuperscript{a} Mutação inválida ou teste
-com credencial ausente ou inválida.}
+ & & \multicolumn{3}{c|}{\textbf{FIS}} & \textbf{Tabela} \\ \cline{3-5}
+\textbf{Caso} & \textbf{Resposta} & \textbf{Contradição} & \textbf{Escore} & \textbf{Faixa} & \textbf{de regras} \\ \hline
+\multirow{2}{2.3cm}{Deveria ser rejeitado\textsuperscript{a}} & 5xx ou sem resposta & 1,0 & 0,5 & \texttt{MEDIUM} & \texttt{MEDIUM} \\ \cline{2-6}
+ & rejeitado (3xx ou 4xx) & 0,15 & 0,16 & \texttt{LOW} & \texttt{LOW} \\ \hline
+Mutação inválida & 2xx (aceita) & 0,7 & 0,5 & \texttt{MEDIUM} & \texttt{MEDIUM} \\ \hline
+\multirow{2}{2.3cm}{Teste de credencial} & 2xx com credencial inválida\textsuperscript{b} & 0,7 & 0,5 & \texttt{MEDIUM} & \texttt{MEDIUM} \\ \cline{2-6}
+ & 2xx sem credencial\textsuperscript{b} & 0,7 & 0,73 & \texttt{HIGH} & \texttt{HIGH} \\ \hline
+\multirow{7}{*}{Válido} & 5xx ou sem resposta, 3 vezes ou mais\textsuperscript{c} & 1,0 & 0,84 & \texttt{HIGH} & \texttt{HIGH} \\ \cline{2-6}
+ & 5xx, menos de 3 vezes & 1,0 & 0,5 & \texttt{MEDIUM} & \texttt{MEDIUM} \\ \cline{2-6}
+ & sem resposta, menos de 3 vezes & 1,0 & 0,5 & \texttt{MEDIUM} & \texttt{HIGH}$^{\ast}$ \\ \cline{2-6}
+ & 2xx com corpo fora do esquema & 0,65 & 0,5 & \texttt{MEDIUM} & \texttt{MEDIUM} \\ \cline{2-6}
+ & 400 não documentado, em operação com corpo & 0,6 & 0,5 & \texttt{MEDIUM} & \texttt{LOW}$^{\ast}$ \\ \cline{2-6}
+ & 2xx não documentado & 0,25 & 0,17 & \texttt{LOW} & \texttt{LOW} \\ \cline{2-6}
+ & outros 3xx e 4xx & 0,2 & 0,16 & \texttt{LOW} & \texttt{LOW} \\ \cline{2-6}
+ & 2xx documentado e corpo conforme & 0,0 & 0,16 & \texttt{LOW} & \texttt{LOW} \\ \hline
+\multicolumn{6}{l}{\footnotesize \textsuperscript{a} Mutação inválida ou teste
+de credencial. \textsuperscript{b} Exposição de acesso 0,6 com credencial
+inválida e 1,0 sem credencial.}\\
+\multicolumn{6}{l}{\footnotesize \textsuperscript{c} Força da evidência 1,0;
+nas demais linhas, 0,5. $^{\ast}$ Faixa diferente da do FIS.}
 \end{tabular}
 \end{table}
 
-As funções de pertinência convertem esses valores em graus de contradição
-baixa, média ou alta, evidência limitada ou forte e exposição nenhuma,
-potencial ou clara. As seis regras são:
+As funções de pertinência convertem os valores das entradas em graus:
+contradição baixa, média ou alta; evidência limitada ou forte; e exposição
+nenhuma, potencial ou clara. A Figura~\ref{fig:pertinencias-fis} mostra essas
+funções com os mesmos parâmetros do código. No gráfico do escore, as linhas
+cinza marcam os limites das faixas: \texttt{LOW} abaixo de 0,33,
+\texttt{MEDIUM} até 0,66 e \texttt{HIGH} a partir daí.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=5.6cm, y=1.3cm, font=\small,
+    baixa/.style={thick}, media/.style={thick, dashed}, alta/.style={thick, dotted}]
+  \foreach \dx/\dy/\nome in {0/0/Contradição comportamental,
+      1.3/0/Força da evidência,
+      0/-2.7/Exposição de controle de acesso,
+      1.3/-2.7/Escore}{
+    \begin{scope}[shift={(\dx,\dy)}]
+      \draw[->] (0,0) -- (1.08,0);
+      \draw[->] (0,0) -- (0,1.25);
+      \foreach \x/\rotulo in {0/0, 0.5/{0,5}, 1/1}
+        \draw (\x,0) -- (\x,-0.06) node[below] {\rotulo};
+      \draw (0,1) -- (-0.02,1) node[left] {1};
+      \node[anchor=south] at (0.5,1.3) {\nome};
+    \end{scope}}
+  % Contradição: trapmf [0 0 0,2 0,4], trimf [0,25 0,55 0,8], trapmf [0,7 0,85 1 1]
+  \draw[baixa] (0,1) -- (0.2,1) -- (0.4,0);
+  \draw[media] (0.25,0) -- (0.55,1) -- (0.8,0);
+  \draw[alta] (0.7,0) -- (0.85,1) -- (1,1);
+  \node[above] at (0.1,1) {baixa};
+  \node[above] at (0.55,1) {média};
+  \node[above] at (0.92,1) {alta};
+  % Evidência: trapmf [0 0 0,4 0,7], trapmf [0,6 0,8 1 1]
+  \begin{scope}[shift={(1.3,0)}]
+    \draw[baixa] (0,1) -- (0.4,1) -- (0.7,0);
+    \draw[alta] (0.6,0) -- (0.8,1) -- (1,1);
+    \node[above] at (0.2,1) {limitada};
+    \node[above] at (0.9,1) {forte};
+  \end{scope}
+  % Exposição: trapmf [0 0 0,1 0,3], trimf [0,2 0,6 0,85], trapmf [0,7 0,9 1 1]
+  \begin{scope}[shift={(0,-2.7)}]
+    \draw[baixa] (0,1) -- (0.1,1) -- (0.3,0);
+    \draw[media] (0.2,0) -- (0.6,1) -- (0.85,0);
+    \draw[alta] (0.7,0) -- (0.9,1) -- (1,1);
+    \node[above right] at (0.01,1) {nenhuma};
+    \node[above] at (0.6,1) {potencial};
+    \node[above] at (0.95,1) {clara};
+  \end{scope}
+  % Escore: trapmf [0 0 0,2 0,4], trimf [0,25 0,5 0,75], trapmf [0,6 0,8 1 1]
+  \begin{scope}[shift={(1.3,-2.7)}]
+    \draw[gray] (0.33,0) -- (0.33,1.1) (0.66,0) -- (0.66,1.1);
+    \draw[baixa] (0,1) -- (0.2,1) -- (0.4,0);
+    \draw[media] (0.25,0) -- (0.5,1) -- (0.75,0);
+    \draw[alta] (0.6,0) -- (0.8,1) -- (1,1);
+    \node[above] at (0.1,1) {\texttt{LOW}};
+    \node[above] at (0.5,1) {\texttt{MEDIUM}};
+    \node[above] at (0.9,1) {\texttt{HIGH}};
+  \end{scope}
+\end{tikzpicture}
+\caption{Funções de pertinência do FIS}
+\label{fig:pertinencias-fis}
+\end{figure}
+
+As seis regras são:
 
 \begin{enumerate}[label=R\arabic*.,leftmargin=*]
     \item contradição baixa leva a prioridade \texttt{LOW};
@@ -140,27 +215,34 @@ potencial ou clara. As seis regras são:
     \item exposição clara de acesso leva a \texttt{HIGH}.
 \end{enumerate}
 
-A desfuzzificação pelo centroide produz um escore contínuo. A faixa é
-\texttt{LOW} abaixo de 0,33, \texttt{MEDIUM} de 0,33 até abaixo de 0,66 e
-\texttt{HIGH} a partir de 0,66. Se nenhuma regra disparar, o escore recebe o
-próprio valor da contradição. Os artefatos registram as entradas, as
-pertinências, as regras ativadas e o uso dessa regra alternativa.
+O FIS usa os operadores padrão da biblioteca \textit{scikit-fuzzy}. O ``e''
+das regras R3 e R4 toma o menor dos dois graus, e nenhuma regra usa ``ou''.
+Cada regra limita sua saída ao grau com que foi ativada (implicação pelo
+mínimo), as saídas das regras são combinadas pelo máximo (agregação) e o
+escore é o centroide do resultado (desfuzzificação). Se nenhuma regra
+disparar, o escore recebe o próprio valor da contradição. Para cada achado, os
+artefatos registram as entradas, as pertinências, as regras ativadas e o uso
+dessa regra alternativa.
 
-Como as entradas assumem poucos valores fixos, o modelo \textit{fuzzy} não
-foi escolhido para medir graus finos. Ele foi escolhido por dois motivos: o
-escore contínuo ordena achados dentro da mesma faixa, e as regras ficam
-escritas em termos próximos dos usados na triagem, o que permite conferir
-cada decisão nos artefatos. O estudo não comparou o FIS com uma tabela de
-regras sem lógica \textit{fuzzy}.
+Na prática, o FIS produz só cinco escores: 0,16, 0,17, 0,5, 0,73 e 0,84
+(Tabela~\ref{tab:entradas-fis}). Isso acontece porque o \textit{fuzzer}
+atribui às entradas poucos valores fixos, um por situação. O modelo aceitaria
+outras combinações de entradas, que dariam mais seis escores, 11 no total,
+mas elas não ocorrem. A exposição de acesso, por exemplo, só é diferente de 0 quando um
+teste de credencial recebe 2xx, e nesse caso a contradição é sempre 0,7.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.84\linewidth]{Diagrams/fuzzy-prioritization.png}
-    \caption{Fluxo auditável do sistema Mamdani de priorização. Dados do
-    contrato, da resposta e da autenticação são fuzzificados e combinados por
-    seis regras. A saída indica a ordem de inspeção dos achados.}
-    \label{fig:priorizacao-fuzzy}
-\end{figure}
+Situações diferentes também podem receber o mesmo escore. Um 500 a uma
+entrada inválida, uma entrada inválida aceita e um 2xx fora do esquema ativam
+apenas regras com saída \texttt{MEDIUM} e recebem todos 0,5, o centro dessa
+saída. O escore, portanto, separa as faixas, mas não ordena achados dentro de
+uma mesma faixa.
+
+Com entradas discretas, o FIS se comporta como uma tabela de consulta. Esta é
+a sua primeira versão: ela já tem regras escritas nos termos da triagem e
+registra cada decisão nos artefatos. A lógica \textit{fuzzy} ganha papel
+próprio quando as entradas variam de forma contínua, como a proporção de casos
+com falha numa operação ou a recorrência de um achado entre campanhas; uma
+tabela de regras precisaria de novas faixas e linhas para representá-las.
 
 A cobertura de OpenAPI permanece parcial. Outros tipos de mídia,
 \texttt{oneOf}, \texttt{anyOf}, referências externas e parte das regras de

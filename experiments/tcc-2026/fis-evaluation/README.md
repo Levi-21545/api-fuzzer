@@ -29,6 +29,7 @@ As 25 campanhas finais não passaram por essa avaliação; estão em
 | `meilisearch/confirmatory_analysis.json` | Escore do FIS e da regra de status por família, matrizes de confusão e métricas. |
 | `meilisearch/supplementary_analysis.{py,json}` | Números complementares pedidos pela banca. Ver [abaixo](#números-complementares-do-meilisearch). |
 | `meilisearch/human_check.py` | Conferência humana às cegas. Ver [abaixo](#conferência-humana-às-cegas). |
+| `fis_vs_rule_table.{py,json}` | FIS comparado com uma tabela de regras sem lógica *fuzzy*. Ver [abaixo](#fis-e-tabela-de-regras). |
 | `desenvolvimento/analysis.json` | Consenso, previsões e métricas da avaliação de desenvolvimento. |
 
 ## Refazer as contas

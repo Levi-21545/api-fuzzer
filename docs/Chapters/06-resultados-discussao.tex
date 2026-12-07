@@ -50,7 +50,7 @@ diagnosticar e revisar o modelo; ele não indica, sozinho, que o modelo
 funciona em outras APIs. Por isso, regras e parâmetros foram fixados antes da
 avaliação externa.
 
-\subsection{Validação Externa no Meilisearch}
+\subsection{Validação Externa no Meilisearch}\label{sec:validacao-meili}
 
 O modelo com regras e parâmetros fixados foi aplicado ao Meilisearch v1.45.1
 em cinco campanhas, cada uma com 85 operações selecionadas e 477 requisições
@@ -94,12 +94,14 @@ Spearman & 0,9088 & -0,6981 \\ \hline
 \centering
 \caption{Acertos por recorte das famílias sustentadas do Meilisearch}
 \label{tab:recortes-fis}
-\begin{tabular}{|l|r|r|r|r|}
+\small
+\begin{tabular}{|l|r|r|r|r|r|}
 \hline
-\textbf{Recorte} & \textbf{Famílias} & \textbf{FIS} & \textbf{Somente status} & \textbf{Classe majoritária} \\ \hline
-Todas & 122 & 120 & 4 & 116 \\ \hline
-Sem credencial inválida & 38 & 36 & 4 & 32 \\ \hline
-\texttt{MEDIUM} na referência & 6 & 4 & 4 & 0 \\ \hline
+\textbf{Recorte} & \textbf{Famílias} & \textbf{FIS} & \textbf{Tabela} & \textbf{Somente} & \textbf{Classe} \\
+ & & & \textbf{de regras} & \textbf{status} & \textbf{majoritária} \\ \hline
+Todas & 122 & 120 & 118 & 4 & 116 \\ \hline
+Sem credencial inválida & 38 & 36 & 34 & 4 & 32 \\ \hline
+\texttt{MEDIUM} na referência & 6 & 4 & 2 & 4 & 0 \\ \hline
 \end{tabular}
 \end{table}
 
@@ -115,6 +117,22 @@ Portanto, os 120 acertos em 122 mostram que o FIS é consistente com os
 critérios escritos e deixou de elevar rejeições corretas, o principal erro do
 modelo inicial. Eles não mostram que o FIS acerta a faixa \texttt{MEDIUM}.
 
+A tabela de regras acertou 118 das 122 famílias no Meilisearch
+(Tabela~\ref{tab:recortes-fis}) e 156 das 161 no desenvolvimento.
+
+Ela e o FIS só divergiram em duas famílias: mutações válidas rejeitadas com
+400 não documentado, em operações com corpo. A referência e o FIS deram
+\texttt{MEDIUM}; a tabela de regras deu \texttt{LOW}, porque não tem linha
+própria para esse caso e o trata como os demais 4xx
+(Tabela~\ref{tab:entradas-fis}). Os cinco erros da tabela no desenvolvimento
+foram do mesmo tipo.
+
+A diferença entre as duas vem, portanto, de uma regra, e não da inferência
+\textit{fuzzy}: o ganho sobre a linha de base de status veio das novas
+informações usadas nas entradas. A tabela de regras também pode servir de
+ponto de partida para escrever e testar novos conjuntos de regras antes de
+levá-los ao FIS.
+
 A própria referência varia mais na faixa do que na validade. As três
 instâncias concordaram sobre a validade em 120 das 134 famílias, mas deram a
 mesma faixa a apenas 35 delas (29\%). A divergência vem sobretudo da
@@ -125,8 +143,9 @@ famílias sustentadas, enquanto A e C concordaram em 120 e 119. Como A e C
 concordaram entre si em 120, a maioria seguiu as duas.
 
 Na conferência humana, o autor atribuiu \texttt{LOW} a 37 das 38 famílias e
-coincidiu com a referência em 33. Nessas 33 famílias de consenso, o FIS
-acertou todas, a classe majoritária 32 e a linha de base nenhuma. As 5
+coincidiu com a referência em 33. Nessas 33 famílias de consenso, o FIS e
+a tabela de regras acertaram todas, a classe majoritária 32 e a linha
+de base nenhuma. As 5
 divergências são famílias que a referência classificou como \texttt{MEDIUM}
 e o autor como \texttt{LOW}; o FIS ficou com a referência em 3 e com o autor
 em 2. A faixa \texttt{MEDIUM} é, assim, onde os julgamentos mais divergem,

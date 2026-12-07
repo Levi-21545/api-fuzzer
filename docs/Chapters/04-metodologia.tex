@@ -168,8 +168,8 @@ de validade; o texto dos critérios foi revisado para a validação no
 Meilisearch.
 
 Os critérios, as mensagens de tarefa, o modelo de cada instância, as fichas,
-os votos, as adjudicações, o consenso, as métricas e a conferência humana
-estão publicados no repositório do projeto no Forge
+os votos, as adjudicações, o consenso, as métricas, a conferência humana e a
+comparação com a tabela de regras estão publicados no repositório do projeto no Forge
 URI\footnote{\url{https://www.forge.uricer.edu.br/edersonszlachta/tcc-103495-levi};
 espelho em \url{https://github.com/Levi-21545/api-fuzzer}.}, em
 \path{experiments/tcc-2026/fis-evaluation/}.
@@ -189,8 +189,12 @@ não documentada, mesmo quando a API rejeitou corretamente. O modelo inicial
 não foi executado no Meilisearch; ele é representado pela linha de base de
 status, que no desenvolvimento produziu exatamente as mesmas faixas nas 161
 famílias. O FIS também é comparado com a classe majoritária, que atribui
- \texttt{LOW} a todas as famílias. As abordagens recebem as mesmas
-famílias como entrada, e cada família recebe o maior escore entre os seus
+\texttt{LOW} a todas as famílias, e com uma tabela de regras escrita na
+avaliação de desenvolvimento. Essa tabela usa as mesmas informações do FIS,
+mas leva cada situação direto a uma faixa, sem lógica \textit{fuzzy} (última
+coluna da Tabela~\ref{tab:entradas-fis}). A comparação com ela separa o efeito
+das novas informações do efeito da inferência \textit{fuzzy}. As abordagens recebem as
+mesmas famílias como entrada, e cada família recebe o maior escore entre os seus
 membros, como em uma triagem. 
 
 A análise registra a matriz de confusão, a

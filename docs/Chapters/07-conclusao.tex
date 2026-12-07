@@ -34,7 +34,11 @@ prioridade \textit{fuzzy} com regras legíveis. A avaliação no Meilisearch
 mostrou que o FIS se manteve consistente com os critérios de prioridade em uma
 API fora do desenvolvimento, sobretudo ao não elevar rejeições seguras. Ela
 não mede a qualidade da priorização, pois os critérios da referência são os
-mesmos que orientaram a revisão do modelo.
+mesmos que orientaram a revisão do modelo. Uma tabela de regras sem lógica
+\textit{fuzzy}, com as mesmas entradas, chegou a resultado próximo; o ganho
+sobre a regra baseada só no status veio das novas entradas, e o valor da
+lógica \textit{fuzzy}, nesta primeira versão, está na legibilidade das regras
+e no registro de cada decisão.
 
 As limitações são o número de aplicações, os recortes dos contratos e o
 subconjunto de OpenAPI suportado. O contrato cobre apenas o comportamento
@@ -50,7 +54,12 @@ modelo de linguagem exige avaliação por especialistas humanos
 independentes. As dificuldades
 com estado, como as observadas na crAPI, pedem tratamento de dependências entre
 operações e de identificadores dinâmicos. A cobertura parcial do contrato
-motiva suporte a mais recursos de OpenAPI. A ausência de comparação
+motiva suporte a mais recursos de OpenAPI. Entradas realmente contínuas,
+como a proporção de casos com falha numa operação e a recorrência entre
+campanhas, dariam ao FIS um papel que uma tabela de regras não cumpre. Com
+achados rotulados, um sistema neuro-\textit{fuzzy} como o ANFIS
+\cite{jang1993anfis} poderia ajustar as funções de pertinência a partir de
+exemplos, em vez de fixá-las à mão. A ausência de comparação
 experimental pede uma avaliação com outras ferramentas sob o mesmo protocolo.
 A integração contínua, ainda fora da implementação avaliada, é um próximo
 contexto de uso a testar.
