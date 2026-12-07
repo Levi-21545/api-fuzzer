@@ -113,11 +113,28 @@
       "status_only": 2
     }
   },
-  "human_check": {},
+  "human_check": {
+    "levi": {
+      "agrees_with": {
+        "all_low": 37,
+        "fis": 35,
+        "rater_a": 33,
+        "rater_b": 33,
+        "rater_c": 32,
+        "reference": 33,
+        "status_only": 1
+      },
+      "priorities": {
+        "LOW": 37,
+        "MEDIUM": 1
+      }
+    }
+  },
   "inputs_sha256": {
     "blind_families.json": "be6766230c3d8072f5971dcc5a8c5a9b653184f826359dd2d7f07249196ccd23",
     "confirmatory_analysis.json": "350cb5d610e2fa706ea0a3ad87e08153e4566b135f60d38029d800cf7ace8cd4",
     "consensus.json": "17474eeeb6297681e83503d55da2d08053a4a714f2c70ecb0cca7f122da2bd22",
+    "human_rater_levi.json": "d544228cf903cd91d484dbbf741750b5d905bb6e336a825cd507e7d4ef0236d5",
     "rater_a.json": "309d55b60633e52d9872c1d8b26021d50199a0336b61884d22983897213ffa4e",
     "rater_b.json": "0ef91ae35013c9e5c0c882ff997bb5771414cd301cad44408d70c6b441933246",
     "rater_c.json": "31a97e84aaaf70b26f7d4eba6516dc1c383e780f57effa54263bdf60b0e8f77d",

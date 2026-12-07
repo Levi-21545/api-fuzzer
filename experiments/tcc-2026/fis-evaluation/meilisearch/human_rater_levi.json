@@ -1,0 +1,394 @@
+{
+  "schema_version": "meilisearch-human-check-v1",
+  "rater": "levi",
+  "selection": "reference SUPPORTED and review_context != invalid_credential",
+  "seed": 2657282169,
+  "blind_families_sha256": "be6766230c3d8072f5971dcc5a8c5a9b653184f826359dd2d7f07249196ccd23",
+  "rubric_sha256": "4fec8957eb391cd94a8a795d459888461d514bb51f8b063abfe888678bd84a9f",
+  "started_at": "2026-12-06T23:34:20+00:00",
+  "finished_at": "2026-12-07T00:23:12+00:00",
+  "order": [
+    "MCF-0169ac465699",
+    "MCF-1e1f10774466",
+    "MCF-dc5210c17405",
+    "MCF-d9f03baec424",
+    "MCF-b8b0676aedc0",
+    "MCF-f944eb614f20",
+    "MCF-b6dcfced8eb0",
+    "MCF-16f9ff95eb7f",
+    "MCF-1df39b8c9a14",
+    "MCF-1486fb456cbc",
+    "MCF-e1b34c91b858",
+    "MCF-f5aa9556fb92",
+    "MCF-ef0ff2e1e52e",
+    "MCF-65b73bf6a8e0",
+    "MCF-1a50fcceda35",
+    "MCF-3398cca57840",
+    "MCF-7265883a83e4",
+    "MCF-2c318e46c039",
+    "MCF-5cab0c8d7462",
+    "MCF-b2b177261ead",
+    "MCF-91b29a4df603",
+    "MCF-8a612f24f730",
+    "MCF-cecbb0ec7799",
+    "MCF-adbaee67d000",
+    "MCF-cc8ebc3f2351",
+    "MCF-c3266713484c",
+    "MCF-308ca363461a",
+    "MCF-f99b87541e60",
+    "MCF-c93a1fcfccd6",
+    "MCF-bb12a3e7b504",
+    "MCF-85e73349141a",
+    "MCF-61fa7187719a",
+    "MCF-40547f1573a9",
+    "MCF-f9abb8ac35ad",
+    "MCF-f79563e2b84f",
+    "MCF-6c44ae348317",
+    "MCF-2456fa884be6",
+    "MCF-e5bb15d431aa"
+  ],
+  "ratings": [
+    {
+      "blind_id": "MCF-0169ac465699",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Erro refletindo a mutação aplicada, apenas sem status 400 documentado",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:39:05+00:00"
+    },
+    {
+      "blind_id": "MCF-1e1f10774466",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Erro compatível com a mutação aplicada. Status retornado não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:41:26+00:00"
+    },
+    {
+      "blind_id": "MCF-dc5210c17405",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Erro de acordo com as mutações aplicadas. Status não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:43:31+00:00"
+    },
+    {
+      "blind_id": "MCF-d9f03baec424",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Erro de acordo com a mutação aplicada. Status não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:44:33+00:00"
+    },
+    {
+      "blind_id": "MCF-b8b0676aedc0",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Erro de acordo. Status 400 não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:45:40+00:00"
+    },
+    {
+      "blind_id": "MCF-f944eb614f20",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Reposta de acordo com a mutação feita. Status da resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:48:43+00:00"
+    },
+    {
+      "blind_id": "MCF-b6dcfced8eb0",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:49:26+00:00"
+    },
+    {
+      "blind_id": "MCF-16f9ff95eb7f",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:49:46+00:00"
+    },
+    {
+      "blind_id": "MCF-1df39b8c9a14",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:50:32+00:00"
+    },
+    {
+      "blind_id": "MCF-1486fb456cbc",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.9,
+      "rationale": "Resposta com lógica de negócio mas não documentada por ter status 400.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:58:13+00:00"
+    },
+    {
+      "blind_id": "MCF-e1b34c91b858",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:58:35+00:00"
+    },
+    {
+      "blind_id": "MCF-f5aa9556fb92",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:59:01+00:00"
+    },
+    {
+      "blind_id": "MCF-ef0ff2e1e52e",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:59:28+00:00"
+    },
+    {
+      "blind_id": "MCF-65b73bf6a8e0",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-06T23:59:52+00:00"
+    },
+    {
+      "blind_id": "MCF-1a50fcceda35",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status de resposta não documentado.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:00:16+00:00"
+    },
+    {
+      "blind_id": "MCF-3398cca57840",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e corpo da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:01:37+00:00"
+    },
+    {
+      "blind_id": "MCF-7265883a83e4",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e corpo da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:03:11+00:00"
+    },
+    {
+      "blind_id": "MCF-2c318e46c039",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:03:52+00:00"
+    },
+    {
+      "blind_id": "MCF-5cab0c8d7462",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:05:42+00:00"
+    },
+    {
+      "blind_id": "MCF-b2b177261ead",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:06:14+00:00"
+    },
+    {
+      "blind_id": "MCF-91b29a4df603",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:07:20+00:00"
+    },
+    {
+      "blind_id": "MCF-8a612f24f730",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:07:42+00:00"
+    },
+    {
+      "blind_id": "MCF-cecbb0ec7799",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:11:02+00:00"
+    },
+    {
+      "blind_id": "MCF-adbaee67d000",
+      "validity": "SUPPORTED",
+      "priority": "MEDIUM",
+      "confidence": 0.9,
+      "rationale": "Operação teve sucesso com corpo inválido.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:13:09+00:00"
+    },
+    {
+      "blind_id": "MCF-cc8ebc3f2351",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:13:57+00:00"
+    },
+    {
+      "blind_id": "MCF-c3266713484c",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:15:23+00:00"
+    },
+    {
+      "blind_id": "MCF-308ca363461a",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:15:51+00:00"
+    },
+    {
+      "blind_id": "MCF-f99b87541e60",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.9,
+      "rationale": "Resposta menciona regra de negócio e não tem status nem schema documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:16:53+00:00"
+    },
+    {
+      "blind_id": "MCF-c93a1fcfccd6",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:17:03+00:00"
+    },
+    {
+      "blind_id": "MCF-bb12a3e7b504",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:17:18+00:00"
+    },
+    {
+      "blind_id": "MCF-85e73349141a",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.9,
+      "rationale": "Resposta de acordo com a requisição enviada, mas sem status e schema da resposta documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:18:43+00:00"
+    },
+    {
+      "blind_id": "MCF-61fa7187719a",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.9,
+      "rationale": "A resposta não contém o tipo especificado no contrato.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:21:01+00:00"
+    },
+    {
+      "blind_id": "MCF-40547f1573a9",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:21:15+00:00"
+    },
+    {
+      "blind_id": "MCF-f9abb8ac35ad",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:21:35+00:00"
+    },
+    {
+      "blind_id": "MCF-f79563e2b84f",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:21:56+00:00"
+    },
+    {
+      "blind_id": "MCF-6c44ae348317",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:22:28+00:00"
+    },
+    {
+      "blind_id": "MCF-2456fa884be6",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:22:47+00:00"
+    },
+    {
+      "blind_id": "MCF-e5bb15d431aa",
+      "validity": "SUPPORTED",
+      "priority": "LOW",
+      "confidence": 0.8,
+      "rationale": "Resposta de acordo a mutação aplicada. Status e schema da resposta não documentados.",
+      "missing_evidence": [],
+      "answered_at": "2026-12-07T00:23:12+00:00"
+    }
+  ]
+}
