@@ -185,11 +185,15 @@ Na Etapa 1, o FIS é comparado com uma linha de base que usa apenas o desvio do
 status HTTP, a informação que dominava o modelo inicial: status documentado recebe
 \texttt{LOW}, status não documentado recebe \texttt{MEDIUM} e erro 5xx ou
 ausência de resposta recebe \texttt{HIGH}. Essa regra eleva toda rejeição
-não documentada, mesmo quando a API rejeitou corretamente. O FIS também é
-comparado com a classe majoritária, que atribui \texttt{LOW} a todas as
-famílias. As abordagens recebem as mesmas
+não documentada, mesmo quando a API rejeitou corretamente. O modelo inicial
+não foi executado no Meilisearch; ele é representado pela linha de base de
+status, que no desenvolvimento produziu exatamente as mesmas faixas nas 161
+famílias. O FIS também é comparado com a classe majoritária, que atribui
+ \texttt{LOW} a todas as famílias. As abordagens recebem as mesmas
 famílias como entrada, e cada família recebe o maior escore entre os seus
-membros, como em uma triagem. A análise registra a matriz de confusão, a
+membros, como em uma triagem. 
+
+A análise registra a matriz de confusão, a
 acurácia, a acurácia balanceada (média da taxa de acerto de cada classe), o
 macro-F1, o erro ordinal médio e a correlação de Spearman entre o escore e a
 faixa de referência, codificando \texttt{LOW}, \texttt{MEDIUM} e \texttt{HIGH}

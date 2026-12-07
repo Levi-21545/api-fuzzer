@@ -124,11 +124,9 @@ reference produced blindly by language models, following written criteria
 that also guided the model's revision. Initially, the model repeated the
 priority indicated by HTTP status. The revised model considers context, since
 accepting an input that should be rejected requires different attention from
-rejecting it. On Meilisearch, it remained consistent with those criteria and
-stopped raising correct rejections, the main error of the initial version.
-This agreement measures consistency, not prioritization quality; in the
-medium band, the least consensual among raters, the model did not outperform
-a rule based only on the status.
+rejecting it. On Meilisearch, it stopped prioritizing correct rejections,
+the main error of the initial version, and remained consistent with the
+reference criteria in most groups of findings.
 \end{abstract}
 
 \keywords{REST APIs, OpenAPI, Fuzzing, Contract Testing, Fuzzy Logic.}
@@ -150,11 +148,9 @@ produzida às cegas por modelos de linguagem, segundo critérios escritos que
 também orientaram a revisão do modelo. Inicialmente, o modelo repetia a
 prioridade indicada pelo status HTTP. O modelo revisado considera o contexto,
 pois aceitar uma entrada que deveria ser rejeitada exige atenção diferente de
-rejeitá-la. No Meilisearch, ele se manteve consistente com esses critérios e
-deixou de elevar rejeições corretas, o principal erro da versão inicial. Essa
-concordância mede consistência, e não a qualidade da priorização; na faixa
-intermediária, a menos consensual entre os avaliadores, o modelo não superou
-uma regra baseada apenas no status.
+rejeitá-la. No Meilisearch, ele deixou de priorizar rejeições corretas,
+principal erro da versão inicial, e se manteve consistente com os critérios
+da referência na maioria dos grupos de achados.
 \end{resumo}
 
 \palavraschave{APIs REST, OpenAPI, \textit{Fuzzing}, Teste de Contrato, Lógica \textit{Fuzzy}.}
