@@ -10,6 +10,10 @@ O objetivo é apoiar a descoberta e a triagem de inconsistências contratuais,
 problemas de robustez e comportamentos de controle de acesso. Um achado não é,
 por si só, uma causa raiz, um defeito confirmado ou uma vulnerabilidade.
 
+O repositório oficial do trabalho é o do
+[Forge URI](https://www.forge.uricer.edu.br/edersonszlachta/tcc-103495-levi).
+O [GitHub](https://github.com/Levi-21545/api-fuzzer) é um espelho.
+
 ## Escopo e limitações
 
 - suporte intencional a um subconjunto de OpenAPI usado pelo projeto, sem
