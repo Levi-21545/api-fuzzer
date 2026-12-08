@@ -49,12 +49,23 @@ Dois limites do artefato:
 
 ## Código-fonte das APIs
 
-As campanhas registram a imagem Docker, não o commit. O código citado abaixo
-é o de [`c7b5f5e`](https://github.com/spring-petclinic/spring-petclinic-rest/tree/c7b5f5e9e90af2e5b94a40dd77b2a53dc33f67bd) no
-Petclinic REST, commit de origem do contrato no
-[`LICENSES.md`](../final/LICENSES.md), e o das versões
+As campanhas registram a imagem Docker, não o commit.
+
+No Petclinic REST, a imagem é `springcommunity/spring-petclinic-rest:4.0.2`,
+fixada por digest. A tag `4.0.2` é a versão do projeto no `pom.xml`, que não
+mudou entre fevereiro e julho de 2026, e não a tag `v4.0.2` do repositório.
+A imagem responde em `/v2/owners` e `/v2/pets`, que entraram no código em
+12/06/2026
+([`28a1c2c`](https://github.com/spring-petclinic/spring-petclinic-rest/commit/28a1c2c));
+logo, foi gerada depois dessa data. O código citado abaixo é o de
+[`c7b5f5e`](https://github.com/spring-petclinic/spring-petclinic-rest/tree/c7b5f5e9e90af2e5b94a40dd77b2a53dc33f67bd)
+(02/07/2026), commit de origem do contrato no
+[`LICENSES.md`](../final/LICENSES.md). Os três arquivos citados não mudaram
+entre 12/06/2026 e a coleta, em 24/09/2026.
+
+Na crAPI, o código citado é o das versões
 [v1.1.5](https://github.com/OWASP/crAPI/tree/2fdda54cc0826ad58a20badd10f919ac66ac1f15) e
-[v1.1.6](https://github.com/OWASP/crAPI/tree/700f03d12a392d9e408260b4beae72ed02a4a1a4) da crAPI, que não diferem nos
+[v1.1.6](https://github.com/OWASP/crAPI/tree/700f03d12a392d9e408260b4beae72ed02a4a1a4), que não diferem nos
 trechos citados.
 
 ### Petclinic REST
