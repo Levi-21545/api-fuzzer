@@ -79,6 +79,7 @@ e a Tabela~\ref{tab:recortes-fis}, os acertos por recorte.
 \centering
 \caption{Comparação nas 122 famílias sustentadas do Meilisearch}
 \label{tab:confirmacao-fis}
+\small
 \begin{tabular}{|l|r|r|}
 \hline
 \textbf{Métrica} & \textbf{Modelo revisado} & \textbf{Somente status} \\ \hline
@@ -255,6 +256,121 @@ Meilisearch & 1.020 & 120 & 0 & 0,16 & 0,50 \\ \hline
 Como a Etapa 2 não teve referência cega, essas faixas descrevem o
 comportamento do modelo, sem medida de acerto.
 
+\subsection{Achados de Prioridade Alta}\label{sec:achados-high}
+
+As 15 assinaturas \texttt{HIGH} da Tabela~\ref{tab:prioridade-final}
+correspondem a três IDs semânticos, cada um presente nas cinco campanhas da
+respectiva API. A Tabela~\ref{tab:achados-high} resume a entrada, a resposta e
+o que o contrato declara em cada caso. A faixa indica a ordem de exame proposta
+pelo FIS, não a gravidade do comportamento. Para interpretar a origem de cada
+achado, o código das aplicações foi consultado depois da coleta. Essa
+consulta não faz parte do método.
+
+\begin{table}[H]
+\centering
+\caption{Achados de prioridade \texttt{HIGH} na coleta final}
+\label{tab:achados-high}
+\footnotesize
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{3.8cm}|r|}
+\hline
+\textbf{Operação} & \textbf{Entrada} & \textbf{Resposta} & \textbf{O que o contrato declara} & \textbf{Escore} \\ \hline
+Petclinic REST \newline \texttt{POST /owners} & caso-base: ``A'' nos textos, telefone ``0'' & 500 & telefone de 1 a 20 dígitos \newline 400 documentado & 0,84 \\ \hline
+Petclinic REST \newline \texttt{POST /users} & caso-base: só \texttt{username} & 500 & só \texttt{username} obrigatório \newline 400 documentado & 0,84 \\ \hline
+crAPI \newline \texttt{GET /workshop/} \newline \texttt{api/shop/} \newline \texttt{return\_qr\_code} & teste sem credencial & 200, imagem PNG & requisito de segurança vazio, que aceita acesso sem credencial & 0,73 \\ \hline
+\end{tabular}
+\end{table}
+
+Em \texttt{POST /owners} do Petclinic REST, o caso-base usa ``A'' nos campos
+de texto e telefone ``0''. O corpo respeita o esquema publicado, que aceita de
+1 a 20 dígitos no telefone, mas a entidade do servidor exige exatamente 10. A
+exceção resultante não tem tratador próprio e chega ao tratador genérico, que
+responde 500. O achado reúne, portanto, duas divergências: o contrato omite a
+regra de 10 dígitos, e a API responde 500 a uma entrada que poderia rejeitar
+com 400. Depois da coleta, um mantenedor do projeto registrou a mesma
+divergência na \textit{issue}
+372\footnote{\url{https://github.com/spring-petclinic/spring-petclinic-rest/issues/372}},
+e o \textit{pull request}
+393\footnote{\url{https://github.com/spring-petclinic/spring-petclinic-rest/pull/393}},
+incorporado no \textit{commit} \texttt{a4cb2c8}, alterou o contrato para
+exigir exatamente 10 dígitos.
+
+Em \texttt{POST /users}, o caso-base envia apenas \texttt{username}, único
+campo obrigatório do esquema. O serviço recusa usuários sem papel, e a exceção
+também resulta em 500. Como no caso anterior, o contrato não declara a
+exigência de papel, e a API responde 500 em vez de 400. Nos dois casos,
+portanto, o caso-base era válido pelo contrato, e a recusa vem de regras do
+servidor que o contrato não publica.
+
+Na crAPI, o teste sem credencial recebeu 200 e a mesma resposta, uma imagem
+PNG de 7.189 \textit{bytes}, nas cinco campanhas. O contrato declara para essa operação
+um requisito de segurança vazio, que em OpenAPI aceita requisição sem
+credencial, e o código não verifica credencial. A resposta, portanto, está de
+acordo com o contrato. O coletor, porém, trata como protegida qualquer operação
+com requisito de segurança declarado, mesmo vazio, e por isso a testou sem
+credencial. O achado decorre dessa regra do coletor, e não de uma divergência
+da API.
+
+\subsection{Vulnerabilidades Documentadas do VAmPI e da crAPI}
+\label{sec:vulnerabilidades}
+
+VAmPI e crAPI são vulneráveis de propósito e publicam a lista das suas
+vulnerabilidades: nove no VAmPI e 18 desafios na crAPI, sem contar os
+secretos. Essas listas servem como referência externa. Para cada item, o
+código da versão usada na coleta indicou em qual operação do contrato está o
+defeito. Em seguida, foram examinadas as requisições enviadas a essa operação
+nas cinco campanhas e os achados que elas produziram.
+
+Um item foi considerado detectado quando um desses achados mostra o
+comportamento que a fonte descreve. Não basta haver achado na operação: em
+vários itens, os achados tratam de outro problema, como um corpo de resposta
+fora do esquema. Como o \textit{fuzzer} só registra o que contradiz o
+contrato, o comportamento descrito precisa aparecer como uma divergência.
+
+Os itens não detectados foram separados em quatro grupos, contados na
+Tabela~\ref{tab:vulnerabilidades}:
+
+\begin{itemize}
+    \item \textbf{no alcance, não detectado:} uma única requisição bastaria
+    para o comportamento contradizer o contrato, mas a campanha não a enviou.
+    \item \textbf{exige estado ou outro usuário:} o comportamento só aparece
+    com dados de outra requisição ou de outro usuário, como em BOLA.
+    \item \textbf{operação fora do contrato:} a operação não está no contrato
+    usado na coleta.
+    \item \textbf{não observável:} o comportamento não muda o status, o
+    esquema da resposta nem o resultado dos testes de credencial, como em
+    limite de taxa.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Vulnerabilidades documentadas do VAmPI e da crAPI na coleta final}
+\label{tab:vulnerabilidades}
+\footnotesize
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.4cm}|r|r|r|>{\raggedright\arraybackslash}p{6.0cm}|}
+\hline
+\textbf{Classificação} & \textbf{VAmPI} & \textbf{crAPI} & \textbf{Total} & \textbf{Exemplos} \\ \hline
+Detectado & 0 & 1 & 1 & injeção NoSQL na validação de cupons \\ \hline
+No alcance, não detectado & 2 & 3 & 5 & injeção SQL, SSRF, pedido acessível sem credencial \\ \hline
+Exige estado ou outro usuário & 3 & 8 & 11 & BOLA, troca da senha de outro usuário \\ \hline
+Operação fora do contrato & 0 & 3 & 3 & \textit{chatbot} da crAPI \\ \hline
+Não observável & 4 & 3 & 7 & limite de taxa, enumeração de usuários, dados sensíveis em campos declarados \\ \hline
+\textbf{Total} & \textbf{9} & \textbf{18} & \textbf{27} & \\ \hline
+\end{tabular}
+\end{table}
+
+A única detecção foi na validação de cupons da crAPI. Uma mutação enviou um
+objeto vazio e recebeu 200 com um cupom existente, nas cinco campanhas. O
+\textit{fuzzer} registrou apenas que uma entrada inválida foi aceita. A
+ligação com a injeção NoSQL descrita pela fonte foi feita depois, com a leitura
+do código da aplicação.
+
+Dos 26 itens restantes, 21 estão nos três últimos grupos, fora do alcance de um
+teste sem estado, feito por operação. Os outros cinco estavam ao alcance de uma única requisição, mas
+a campanha não enviou a entrada necessária, como aspas em um parâmetro, uma URL
+em um campo usado como endereço ou o identificador de um pedido existente. O
+levantamento completo, com a fonte e o código de cada item, está em
+\path{experiments/tcc-2026/vulnerability-coverage/}.
+
 \subsection{Discussão e Limitações}
 
 Na Etapa 1, o principal resultado foi explicar por que o modelo inicial não
@@ -274,11 +390,20 @@ avaliadores humanos independentes e mais famílias \texttt{MEDIUM} e
 
 Na Etapa 2, todas as campanhas foram concluídas e a deduplicação reduziu os
 achados repetidos, mas a estabilidade variou entre aplicações. Os artefatos
-permitem conferir a análise sem os ambientes originais; repetir a coleta, porém,
+permitem conferir a análise sem os ambientes originais. Repetir a coleta, porém,
 exige reconstruir os alvos e pode produzir respostas diferentes.
 
-Em relação à questão de pesquisa, os resultados sustentam a organização de
-evidências para triagem nas condições estudadas, com alcance limitado pelos
-recortes dos contratos, pela ausência de sequenciamento com estado e pela falta
-de confirmação manual dos novos achados. O efeito sobre o tempo de trabalho de
-um analista ficou fora da medição.
+O coletor trata como protegida toda operação com algum requisito de segurança
+declarado, inclusive o requisito vazio, que em OpenAPI torna a autenticação
+opcional. Na crAPI, isso produziu um achado \texttt{HIGH} em uma operação que
+o contrato declara como de acesso livre. O \textit{fuzzer} também não muta
+parâmetros de caminho e, nos testes de credencial, preenche-os com um valor
+fixo. Na crAPI, esse valor fez a rota de consulta de pedidos responder 404, e o
+acesso sem credencial descrito no desafio 14 não foi observado.
+
+Em conjunto, os resultados mostram que o fluxo organiza as evidências para
+triagem nas cinco APIs estudadas. Esse resultado depende dos recortes dos
+contratos e da execução sem estado, que deixou 21 das 27 vulnerabilidades
+documentadas do VAmPI e da crAPI fora do alcance do método. Só os três achados
+\texttt{HIGH} foram examinados no código das aplicações, e o efeito sobre o
+tempo de trabalho de um analista não foi medido.
