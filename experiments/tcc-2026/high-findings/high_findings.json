@@ -1,0 +1,1466 @@
+{
+  "source": {
+    "package": "experiments/tcc-2026/final",
+    "selection": "IDs semânticos com faixa HIGH em final-analysis.json"
+  },
+  "findings": [
+    {
+      "api": "petclinic",
+      "endpoint": "POST /owners",
+      "semantic_id": "8bd992e08c48400f3f62620b6797f0e4a49290a0b2ec12064184da49bdce5d30",
+      "strict_signature_components": {
+        "api_id": "petclinic",
+        "classification": "SERVER_ERROR",
+        "endpoint_id": "POST /owners",
+        "normalized_response_sha256": "dc68e934a9976b0240130df4d437075b93acc8060d92f815745c6ad9bf2e45ce",
+        "status_code": 500,
+        "validation_error_path": null
+      },
+      "present_in": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "campaigns": [
+        {
+          "run_id": "petclinic-final-r1-20260924T021826Z",
+          "case_id": "case-000001",
+          "strict_signature": "8bd992e08c48400f3f62620b6797f0e4a49290a0b2ec12064184da49bdce5d30",
+          "response_time_ms": 473.57,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000001",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000017",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "address"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000020",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "city"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r2-20260924T022037Z",
+          "case_id": "case-000001",
+          "strict_signature": "8bd992e08c48400f3f62620b6797f0e4a49290a0b2ec12064184da49bdce5d30",
+          "response_time_ms": 474.65,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000001",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000017",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "address"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000020",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "city"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r3-20260924T022259Z",
+          "case_id": "case-000001",
+          "strict_signature": "8bd992e08c48400f3f62620b6797f0e4a49290a0b2ec12064184da49bdce5d30",
+          "response_time_ms": 543.61,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000001",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000017",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "address"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000020",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "city"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r4-20260924T022520Z",
+          "case_id": "case-000001",
+          "strict_signature": "8bd992e08c48400f3f62620b6797f0e4a49290a0b2ec12064184da49bdce5d30",
+          "response_time_ms": 515.71,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000001",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000017",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "address"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000020",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "city"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r5-20260924T022740Z",
+          "case_id": "case-000001",
+          "strict_signature": "8bd992e08c48400f3f62620b6797f0e4a49290a0b2ec12064184da49bdce5d30",
+          "response_time_ms": 625.55,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000001",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000017",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "address"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000020",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "city"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "case_kind": "baseline",
+        "auth_probe_kind": null,
+        "method": "POST",
+        "path": "/owners",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "payload": {
+          "address": "A",
+          "city": "A",
+          "firstName": "A",
+          "lastName": "A",
+          "telephone": "0"
+        }
+      },
+      "request_identical_in_all_campaigns": true,
+      "response": {
+        "status_code": 500,
+        "response_size_bytes": 283,
+        "url": "http://127.0.0.1:9966/petclinic/api/owners",
+        "body_kind": "json",
+        "body": {
+          "detail": "An unexpected error occurred while processing your request",
+          "instance": "/petclinic/api/owners",
+          "schemaValidationErrors": [],
+          "status": 500,
+          "timestamp": "2026-09-24T02:18:48.954313410Z",
+          "title": "ConstraintViolationException",
+          "type": "http://127.0.0.1:9966/petclinic/api/owners"
+        },
+        "body_note": null
+      },
+      "normalized_response_identical_in_all_campaigns": true,
+      "response_time_ms": {
+        "min": 473.57,
+        "max": 625.55
+      },
+      "fis": {
+        "classification": "SERVER_ERROR",
+        "description": "Server returned a 500 error.",
+        "inputs": {
+          "access_control_exposure": 0.0,
+          "behavior_contradiction": 1.0,
+          "evidence_strength": 1.0
+        },
+        "activated_rules": [
+          "R4_HIGH_CONTRADICTION_STRONG_EVIDENCE"
+        ],
+        "model_id": "mamdani-behavior-evidence-access-v3",
+        "score": 0.84,
+        "band": "HIGH"
+      },
+      "score_range_across_campaigns": [
+        0.84,
+        0.84
+      ],
+      "bands_across_campaigns": [
+        "HIGH"
+      ],
+      "contract": {
+        "file": {
+          "file": "experiments/tcc-2026/final/contracts/petclinic-openapi.yml",
+          "sha256": "a1a8ee2f853ebd8af89cd5a958158ac16550b5627da1cf59dca9736e95a597f4"
+        },
+        "operation_id": "addOwner",
+        "documented_statuses": [
+          "201",
+          "400",
+          "500"
+        ],
+        "parameters": [],
+        "request_body": {
+          "media_type": "application/json",
+          "ref": "#/components/schemas/OwnerFields",
+          "required": [
+            "firstName",
+            "lastName",
+            "address",
+            "city",
+            "telephone"
+          ],
+          "fields": {
+            "firstName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "pattern": "^[\\p{L}]+([ '-][\\p{L}]+){0,2}$"
+            },
+            "lastName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30,
+              "pattern": "^[\\p{L}]+([ '-][\\p{L}]+){0,2}\\.?$"
+            },
+            "address": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "city": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "telephone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20,
+              "pattern": "^[0-9]*$"
+            }
+          }
+        },
+        "security": {
+          "declared": null,
+          "declared_in": null,
+          "openapi_reading": "sem requisito de segurança",
+          "collector_requires_auth": false,
+          "collector_rule": "src/fuzzer/model/endpoint.py: requires_auth = security is not None and len(security) > 0"
+        },
+        "body_check": [
+          {
+            "field": "address",
+            "required": true,
+            "sent": "A",
+            "violations": []
+          },
+          {
+            "field": "city",
+            "required": true,
+            "sent": "A",
+            "violations": []
+          },
+          {
+            "field": "firstName",
+            "required": true,
+            "sent": "A",
+            "violations": []
+          },
+          {
+            "field": "lastName",
+            "required": true,
+            "sent": "A",
+            "violations": []
+          },
+          {
+            "field": "telephone",
+            "required": true,
+            "sent": "0",
+            "violations": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "petclinic",
+      "endpoint": "POST /users",
+      "semantic_id": "8553c660fece11b463cd54ad73aa6c306bd16d58991e76a703326298bb084b79",
+      "strict_signature_components": {
+        "api_id": "petclinic",
+        "classification": "SERVER_ERROR",
+        "endpoint_id": "POST /users",
+        "normalized_response_sha256": "887f78f9a34141127adfa4658dde0f310002cff6be59faaa6949c00d6206cf92",
+        "status_code": 500,
+        "validation_error_path": null
+      },
+      "present_in": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "campaigns": [
+        {
+          "run_id": "petclinic-final-r1-20260924T021826Z",
+          "case_id": "case-000330",
+          "strict_signature": "8553c660fece11b463cd54ad73aa6c306bd16d58991e76a703326298bb084b79",
+          "response_time_ms": 118.22,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000330",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000334",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "username"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000337",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000340",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000341",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "null_value",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": null,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000352",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                },
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r2-20260924T022037Z",
+          "case_id": "case-000330",
+          "strict_signature": "8553c660fece11b463cd54ad73aa6c306bd16d58991e76a703326298bb084b79",
+          "response_time_ms": 92.59,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000330",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000334",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "username"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000337",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000340",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000341",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "null_value",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": null,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000352",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                },
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r3-20260924T022259Z",
+          "case_id": "case-000330",
+          "strict_signature": "8553c660fece11b463cd54ad73aa6c306bd16d58991e76a703326298bb084b79",
+          "response_time_ms": 92.26,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000330",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000334",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "username"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000337",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000340",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000341",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "null_value",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": null,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000352",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                },
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r4-20260924T022520Z",
+          "case_id": "case-000330",
+          "strict_signature": "8553c660fece11b463cd54ad73aa6c306bd16d58991e76a703326298bb084b79",
+          "response_time_ms": 71.69,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000330",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000334",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "username"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000337",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000340",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000341",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "null_value",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": null,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000352",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                },
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "petclinic-final-r5-20260924T022740Z",
+          "case_id": "case-000330",
+          "strict_signature": "8553c660fece11b463cd54ad73aa6c306bd16d58991e76a703326298bb084b79",
+          "response_time_ms": 81.29,
+          "cases_in_signature": [
+            {
+              "case_id": "case-000330",
+              "case_kind": "baseline",
+              "auth_probe_kind": null,
+              "mutations": [],
+              "status_code": 500,
+              "score": 0.84,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "case-000334",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "username"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000337",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000340",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000341",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "null_value",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": null,
+                  "expected_valid": false
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            },
+            {
+              "case_id": "case-000352",
+              "case_kind": "mutation",
+              "auth_probe_kind": null,
+              "mutations": [
+                {
+                  "operator": "wrong_type",
+                  "path": [
+                    "password"
+                  ],
+                  "value": 123,
+                  "expected_valid": false
+                },
+                {
+                  "operator": "alternate_boolean",
+                  "path": [
+                    "enabled"
+                  ],
+                  "value": false,
+                  "expected_valid": true
+                }
+              ],
+              "status_code": 500,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "case_kind": "baseline",
+        "auth_probe_kind": null,
+        "method": "POST",
+        "path": "/users",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "payload": {
+          "username": "A"
+        }
+      },
+      "request_identical_in_all_campaigns": true,
+      "response": {
+        "status_code": 500,
+        "response_size_bytes": 277,
+        "url": "http://127.0.0.1:9966/petclinic/api/users",
+        "body_kind": "json",
+        "body": {
+          "detail": "An unexpected error occurred while processing your request",
+          "instance": "/petclinic/api/users",
+          "schemaValidationErrors": [],
+          "status": 500,
+          "timestamp": "2026-09-24T02:20:25.251751695Z",
+          "title": "IllegalArgumentException",
+          "type": "http://127.0.0.1:9966/petclinic/api/users"
+        },
+        "body_note": null
+      },
+      "normalized_response_identical_in_all_campaigns": true,
+      "response_time_ms": {
+        "min": 71.69,
+        "max": 118.22
+      },
+      "fis": {
+        "classification": "SERVER_ERROR",
+        "description": "Server returned a 500 error.",
+        "inputs": {
+          "access_control_exposure": 0.0,
+          "behavior_contradiction": 1.0,
+          "evidence_strength": 1.0
+        },
+        "activated_rules": [
+          "R4_HIGH_CONTRADICTION_STRONG_EVIDENCE"
+        ],
+        "model_id": "mamdani-behavior-evidence-access-v3",
+        "score": 0.84,
+        "band": "HIGH"
+      },
+      "score_range_across_campaigns": [
+        0.84,
+        0.84
+      ],
+      "bands_across_campaigns": [
+        "HIGH"
+      ],
+      "contract": {
+        "file": {
+          "file": "experiments/tcc-2026/final/contracts/petclinic-openapi.yml",
+          "sha256": "a1a8ee2f853ebd8af89cd5a958158ac16550b5627da1cf59dca9736e95a597f4"
+        },
+        "operation_id": "addUser",
+        "documented_statuses": [
+          "200",
+          "304",
+          "400",
+          "404",
+          "500"
+        ],
+        "parameters": [],
+        "request_body": {
+          "media_type": "application/json",
+          "ref": "#/components/schemas/User",
+          "required": [
+            "username"
+          ],
+          "fields": {
+            "username": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "password": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": {
+          "declared": null,
+          "declared_in": null,
+          "openapi_reading": "sem requisito de segurança",
+          "collector_requires_auth": false,
+          "collector_rule": "src/fuzzer/model/endpoint.py: requires_auth = security is not None and len(security) > 0"
+        },
+        "body_check": [
+          {
+            "field": "enabled",
+            "required": false,
+            "sent": null,
+            "violations": []
+          },
+          {
+            "field": "password",
+            "required": false,
+            "sent": null,
+            "violations": []
+          },
+          {
+            "field": "roles",
+            "required": false,
+            "sent": null,
+            "violations": []
+          },
+          {
+            "field": "username",
+            "required": true,
+            "sent": "A",
+            "violations": []
+          }
+        ]
+      }
+    },
+    {
+      "api": "crapi",
+      "endpoint": "GET /workshop/api/shop/return_qr_code",
+      "semantic_id": "95b2167d70991e06ee0cde272d126d5898baca9b7a8079a762dc8eb3f61551e5",
+      "strict_signature_components": {
+        "api_id": "crapi",
+        "classification": "UNEXPECTED_SUCCESS",
+        "endpoint_id": "GET /workshop/api/shop/return_qr_code",
+        "normalized_response_sha256": "8b2cdb9382475fa5389e883f9f55bd880f67254bae9f2c919859fa5ad2aa197e",
+        "status_code": 200,
+        "validation_error_path": null
+      },
+      "present_in": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "campaigns": [
+        {
+          "run_id": "crapi-final-r1-20260924T022956Z",
+          "case_id": "auth-probe-000059",
+          "strict_signature": "95b2167d70991e06ee0cde272d126d5898baca9b7a8079a762dc8eb3f61551e5",
+          "response_time_ms": 11.62,
+          "cases_in_signature": [
+            {
+              "case_id": "auth-probe-000059",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "missing_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.73,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "auth-probe-000060",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "invalid_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "crapi-final-r2-20260924T023437Z",
+          "case_id": "auth-probe-000059",
+          "strict_signature": "95b2167d70991e06ee0cde272d126d5898baca9b7a8079a762dc8eb3f61551e5",
+          "response_time_ms": 11.52,
+          "cases_in_signature": [
+            {
+              "case_id": "auth-probe-000059",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "missing_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.73,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "auth-probe-000060",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "invalid_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "crapi-final-r3-20260924T023820Z",
+          "case_id": "auth-probe-000059",
+          "strict_signature": "95b2167d70991e06ee0cde272d126d5898baca9b7a8079a762dc8eb3f61551e5",
+          "response_time_ms": 11.98,
+          "cases_in_signature": [
+            {
+              "case_id": "auth-probe-000059",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "missing_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.73,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "auth-probe-000060",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "invalid_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "crapi-final-r4-20260924T024159Z",
+          "case_id": "auth-probe-000059",
+          "strict_signature": "95b2167d70991e06ee0cde272d126d5898baca9b7a8079a762dc8eb3f61551e5",
+          "response_time_ms": 7.13,
+          "cases_in_signature": [
+            {
+              "case_id": "auth-probe-000059",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "missing_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.73,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "auth-probe-000060",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "invalid_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        },
+        {
+          "run_id": "crapi-final-r5-20260924T024535Z",
+          "case_id": "auth-probe-000059",
+          "strict_signature": "95b2167d70991e06ee0cde272d126d5898baca9b7a8079a762dc8eb3f61551e5",
+          "response_time_ms": 11.61,
+          "cases_in_signature": [
+            {
+              "case_id": "auth-probe-000059",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "missing_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.73,
+              "band": "HIGH"
+            },
+            {
+              "case_id": "auth-probe-000060",
+              "case_kind": "auth_probe",
+              "auth_probe_kind": "invalid_credential",
+              "mutations": [],
+              "status_code": 200,
+              "score": 0.5,
+              "band": "MEDIUM"
+            }
+          ]
+        }
+      ],
+      "request": {
+        "case_kind": "auth_probe",
+        "auth_probe_kind": "missing_credential",
+        "method": "GET",
+        "path": "/workshop/api/shop/return_qr_code",
+        "headers": {},
+        "payload": null
+      },
+      "request_identical_in_all_campaigns": true,
+      "response": {
+        "status_code": 200,
+        "response_size_bytes": 7189,
+        "url": "http://127.0.0.1:8888/workshop/api/shop/return_qr_code",
+        "body_kind": "png",
+        "body": null,
+        "body_note": "corpo binário com a assinatura PNG; o artefato guarda os bytes decodificados como texto (6955 caracteres, 7189 bytes recebidos) e não permite reconstruir a imagem"
+      },
+      "normalized_response_identical_in_all_campaigns": true,
+      "response_time_ms": {
+        "min": 7.13,
+        "max": 11.98
+      },
+      "fis": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "description": "Authentication probe was accepted with status 200; the request used no valid credentials.",
+        "inputs": {
+          "access_control_exposure": 1.0,
+          "behavior_contradiction": 0.7,
+          "evidence_strength": 0.5
+        },
+        "activated_rules": [
+          "R6_CLEAR_ACCESS_EXPOSURE",
+          "R2_MEDIUM_CONTRADICTION",
+          "R3_HIGH_CONTRADICTION_WEAK_EVIDENCE"
+        ],
+        "model_id": "mamdani-behavior-evidence-access-v3",
+        "score": 0.73,
+        "band": "HIGH"
+      },
+      "score_range_across_campaigns": [
+        0.73,
+        0.73
+      ],
+      "bands_across_campaigns": [
+        "HIGH"
+      ],
+      "contract": {
+        "file": {
+          "file": "experiments/tcc-2026/final/contracts/crapi-openapi-spec.json",
+          "sha256": "9d57e0e76348a9a6bdff2c841ce791bb9de604a316b724074a998e3c484a4ace"
+        },
+        "operation_id": "get_workshop_qr_code",
+        "documented_statuses": [
+          "200"
+        ],
+        "parameters": [
+          {
+            "name": "Accept",
+            "in": "header",
+            "required": true,
+            "description": "The server doesn't like image/png in accept!"
+          }
+        ],
+        "request_body": null,
+        "security": {
+          "declared": [
+            {}
+          ],
+          "declared_in": "operação",
+          "openapi_reading": "contém o requisito vazio {}: a requisição sem credencial satisfaz o requisito",
+          "collector_requires_auth": true,
+          "collector_rule": "src/fuzzer/model/endpoint.py: requires_auth = security is not None and len(security) > 0"
+        },
+        "operations_with_empty_security": [
+          {
+            "endpoint": "GET /workshop/api/mechanic/receive_report",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "GET /workshop/api/shop/return_qr_code",
+            "security": [
+              {}
+            ],
+            "auth_probes_planned": true
+          },
+          {
+            "endpoint": "POST /identity/api/auth/forget-password",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "POST /identity/api/auth/login",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "POST /identity/api/auth/signup",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "POST /identity/api/auth/v2.7/user/login-with-token",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "POST /identity/api/auth/v2/check-otp",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "POST /identity/api/auth/v3/check-otp",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "POST /identity/api/auth/v4.0/user/login-with-token",
+            "security": [],
+            "auth_probes_planned": false
+          },
+          {
+            "endpoint": "POST /workshop/api/mechanic/signup",
+            "security": [],
+            "auth_probes_planned": false
+          }
+        ]
+      }
+    }
+  ]
+}
