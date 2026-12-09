@@ -56,7 +56,10 @@ com estado, como as observadas na crAPI, pedem tratamento de dependências entre
 operações e de identificadores dinâmicos. Uma normalização genérica dos
 campos dinâmicos das respostas, no lugar da definida só para o
 Meilisearch, tornaria a medida de estabilidade menos dependente de cada API. A cobertura parcial do contrato
-motiva suporte a mais recursos de OpenAPI. Entradas realmente contínuas,
+motiva suporte a mais recursos de OpenAPI. Casos-base montados com os
+exemplos do próprio contrato, quando existirem, no lugar de valores mínimos
+como ``A'' e ``0'', deixariam a entrada-base mais próxima do uso real da API.
+Entradas realmente contínuas,
 como a proporção de casos com falha numa operação e a recorrência entre
 campanhas, dariam ao FIS um papel que uma tabela de regras não cumpre. Com
 achados rotulados, um sistema neuro-\textit{fuzzy} como o ANFIS
