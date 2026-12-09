@@ -4,7 +4,7 @@
 grid-rows: 2
 grid-columns: 2
 horizontal-gap: 48
-vertical-gap: 96
+vertical-gap: 64
 style.fill: "#FFFFFF"
 
 classes: {
@@ -117,29 +117,6 @@ plan: "Planejamento rastreável" {
   }
 }
 
-evaluation: "Avaliação e evidências" {
-  grid-columns: 1
-  vertical-gap: 28
-  class: group
-
-  analyzer: "Verificar a conformidade\nCompara cada resposta\ncom o contrato e o caso" {
-    class: evaluation
-    width: 420
-  }
-  fuzzy: "Priorizar os achados\nO sistema de inferência fuzzy\natribui uma prioridade\ntécnica auditável" {
-    class: evaluation
-    width: 420
-  }
-  postprocess: "Consolidar as ocorrências\nCorrelaciona os casos e reúne\nobservações equivalentes" {
-    class: evaluation
-    width: 420
-  }
-  artifacts: "Preservar as evidências\nManifesto, plano, resultados,\nachados e métricas" {
-    class: evidence
-    width: 420
-  }
-}
-
 execution: "Execução" {
   grid-columns: 1
   vertical-gap: 48
@@ -147,11 +124,36 @@ execution: "Execução" {
 
   runner: "Executar o plano\nEnvia as requisições\nde forma assíncrona" {
     class: runtime
-    width: 420
+    width: 290
   }
   target: "API REST avaliada\nRetorna as respostas\nobservadas" {
     class: external
-    width: 420
+    width: 290
+  }
+}
+
+evaluation: "Avaliação e evidências" {
+  grid-rows: 2
+  grid-columns: 2
+  horizontal-gap: 40
+  vertical-gap: 48
+  class: group
+
+  analyzer: "Verificar a conformidade\nCompara cada resposta\ncom o contrato e o caso" {
+    class: evaluation
+    width: 360
+  }
+  fuzzy: "Priorizar os achados\nO sistema de inferência\nfuzzy atribui uma\nprioridade técnica auditável" {
+    class: evaluation
+    width: 360
+  }
+  artifacts: "Preservar as evidências\nManifesto, plano,\nresultados, achados\ne métricas" {
+    class: evidence
+    width: 360
+  }
+  postprocess: "Consolidar as ocorrências\nCorrelaciona os casos e\nreúne observações\nequivalentes" {
+    class: evaluation
+    width: 360
   }
 }
 
