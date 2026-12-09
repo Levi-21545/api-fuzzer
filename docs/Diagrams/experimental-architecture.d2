@@ -1,9 +1,10 @@
 # Ciclo de uma execução experimental isolada
 # d2 --layout elk --pad 32 experimental-architecture.d2 experimental-architecture.svg
 
-direction: down
-grid-columns: 1
-grid-gap: 44
+grid-rows: 4
+grid-columns: 2
+horizontal-gap: 150
+vertical-gap: 76
 style.fill: "#FFFFFF"
 
 classes: {
@@ -13,7 +14,7 @@ classes: {
       stroke: "#1565C0"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   control: {
@@ -22,7 +23,7 @@ classes: {
       stroke: "#F57F17"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   runtime: {
@@ -31,7 +32,7 @@ classes: {
       stroke: "#2E7D32"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   process: {
@@ -40,7 +41,7 @@ classes: {
       stroke: "#7B1FA2"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   evidence: {
@@ -49,13 +50,7 @@ classes: {
       fill: "#ECEFF1"
       stroke: "#455A64"
       stroke-width: 2
-      font-size: 19
-    }
-  }
-  row: {
-    style: {
-      fill: transparent
-      stroke: transparent
+      font-size: 24
     }
   }
   spacer: {
@@ -67,80 +62,45 @@ classes: {
   }
 }
 
-top_row: "" {
-  grid-columns: 3
-  grid-gap: 0
-  class: row
-
-  pad_left: "" { class: spacer }
-  definition: "Definir a execução\nEscolhe contrato, versão do alvo, níveis L0-L2 e limites" {
-    class: setup
-    width: 900
-  }
-  pad_right: "" { class: spacer }
+definition: "Definir a execução\nEscolhe contrato, versão do alvo,\nníveis L0-L2 e limites" {
+  class: setup
+  width: 480
+}
+runner: "Preparar a campanha\nO programa auxiliar do alvo valida\npré-condições, cria o run_id e autentica" {
+  class: control
+  width: 480
+}
+target: "Inicializar uma API descartável\nProvisiona, prepara os dados\ne aguarda a API ficar pronta" {
+  class: runtime
+  width: 480
+}
+fuzzer: "Executar a ferramenta\nGera casos, envia requisições\ne analisa respostas" {
+  class: process
+  width: 480
+}
+cleanup: "Capturar o ambiente e encerrar\nRegistra versões e encerra a API\nmesmo em caso de falha" {
+  class: control
+  width: 480
+}
+raw: "Persistir a evidência bruta\nSalva manifesto, plano,\nresultados e achados" {
+  class: evidence
+  width: 480
+}
+empty: "" { class: spacer }
+postprocess: "Consolidar a execução\nCorrelaciona as requisições por case_id,\ndeduplica e gera o relatório" {
+  class: process
+  width: 480
 }
 
-runner_row: "" {
-  grid-columns: 3
-  grid-gap: 0
-  class: row
+definition -> runner: "configura"
+runner -> target: "provisiona e prepara"
+runner -> fuzzer: "invoca"
+target <-> fuzzer: "HTTP"
+target -> cleanup: "registros e metadados"
+fuzzer -> raw: "persiste"
+cleanup -> raw
+raw -> postprocess: "consolida"
 
-  pad_left: "" { class: spacer }
-  runner: "Preparar a campanha\nO programa auxiliar do alvo valida pré-condições, cria o run_id e autentica" {
-    class: control
-    width: 900
-  }
-  pad_right: "" { class: spacer }
-}
-
-runtime_row: "" {
-  grid-columns: 2
-  grid-gap: 56
-  class: row
-
-  target: "Inicializar uma API descartável\nProvisiona, prepara os dados e aguarda a API ficar pronta" {
-    class: runtime
-    width: 560
-  }
-  fuzzer: "Executar a ferramenta\nGera casos, envia requisições e analisa respostas" {
-    class: process
-    width: 560
-  }
-}
-
-capture_row: "" {
-  grid-columns: 2
-  grid-gap: 56
-  class: row
-
-  cleanup: "Capturar o ambiente e encerrar\nRegistra versões e encerra a API mesmo em caso de falha" {
-    class: control
-    width: 560
-  }
-  raw: "Persistir a evidência bruta\nSalva manifesto, plano, resultados e achados" {
-    class: evidence
-    width: 560
-  }
-}
-
-final_row: "" {
-  grid-columns: 3
-  grid-gap: 0
-  class: row
-
-  pad_left: "" { class: spacer }
-  postprocess: "Consolidar a execução\nCorrelaciona as requisições por case_id, deduplica e gera o relatório" {
-    class: process
-    width: 900
-  }
-  pad_right: "" { class: spacer }
-}
-
-top_row.definition -> runner_row.runner: "configura"
-runner_row.runner -> runtime_row.target: "provisiona e prepara"
-runner_row.runner -> runtime_row.fuzzer: "invoca"
-runtime_row.target <-> runtime_row.fuzzer: "HTTP"
-runtime_row.target -> capture_row.cleanup: "registros e metadados"
-runtime_row.fuzzer -> capture_row.raw: "persiste"
-capture_row.cleanup -> capture_row.raw
-capture_row.raw -> final_row.postprocess: "consolida"
+# Rótulos das arestas no mesmo corpo do texto das caixas
+(* -> *)[*].style.font-size: 24
+(* <-> *)[*].style.font-size: 24

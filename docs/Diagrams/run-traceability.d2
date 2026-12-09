@@ -1,9 +1,9 @@
 # Níveis de observação e rastreabilidade dos achados
-# d2 --layout elk --pad 32 run-traceability.d2 run-traceability.svg
+# d2 --layout elk --pad 32 --elk-nodeNodeBetweenLayers 30 --elk-padding "[top=40,left=30,bottom=30,right=30]" run-traceability.d2 run-traceability.svg
 
 direction: right
 grid-columns: 2
-grid-gap: 56
+grid-gap: 48
 style.fill: "#FFFFFF"
 
 classes: {
@@ -13,7 +13,7 @@ classes: {
       stroke: "#90A4AE"
       stroke-width: 2
       border-radius: 10
-      font-size: 18
+      font-size: 24
     }
   }
   provenance: {
@@ -22,7 +22,7 @@ classes: {
       fill: "#E3F2FD"
       stroke: "#1565C0"
       stroke-width: 2
-      font-size: 18
+      font-size: 24
     }
   }
   observation: {
@@ -31,7 +31,7 @@ classes: {
       stroke: "#2E7D32"
       stroke-width: 2
       border-radius: 8
-      font-size: 18
+      font-size: 24
     }
   }
   reduction: {
@@ -40,7 +40,7 @@ classes: {
       stroke: "#F57F17"
       stroke-width: 2
       border-radius: 8
-      font-size: 18
+      font-size: 24
     }
   }
   analytical: {
@@ -50,7 +50,7 @@ classes: {
       stroke-width: 2
       stroke-dash: 3
       border-radius: 8
-      font-size: 18
+      font-size: 24
     }
   }
 }
@@ -59,13 +59,13 @@ observation_lane: "Da campanha à observação" {
   direction: down
   class: group
 
-  campaign: "Registrar a campanha\nO run_id liga configuração, resumos criptográficos e manifesto" {
+  campaign: "Registrar a campanha\nO run_id liga configuração,\nresumos criptográficos e manifesto" {
     class: provenance
   }
-  request: "Rastrear cada requisição\nO case_id liga plano, resposta HTTP e classificação" {
+  request: "Rastrear cada requisição\nO case_id liga plano,\nresposta HTTP e classificação" {
     class: observation
   }
-  raw_finding: "Registrar o achado observado\nPreserva classe, status e divergência contratual" {
+  raw_finding: "Registrar o achado observado\nPreserva classe, status\ne divergência contratual" {
     class: observation
   }
 
@@ -77,13 +77,13 @@ consolidation_lane: "Da observação à evidência consolidada" {
   direction: down
   class: group
 
-  signature: "Normalizar observações equivalentes\nA assinatura combina API, operação, classe, status e resposta" {
+  signature: "Normalizar observações equivalentes\nA assinatura combina API, operação,\nclasse, status e resposta" {
     class: reduction
   }
-  unique: "Consolidar as duplicatas\nUm representante reúne case_ids, ocorrências e níveis L0/L1/L2" {
+  unique: "Consolidar as duplicatas\nUm representante reúne case_ids,\nocorrências e níveis L0/L1/L2" {
     class: reduction
   }
-  family: "Agrupar para a análise\nA família reúne o mesmo comportamento factual por operação" {
+  family: "Agrupar para a análise\nA família reúne o mesmo\ncomportamento factual por operação" {
     class: analytical
   }
 
@@ -94,3 +94,6 @@ consolidation_lane: "Da observação à evidência consolidada" {
 }
 
 observation_lane.raw_finding -> consolidation_lane.signature
+
+# Rótulos das arestas no mesmo corpo do texto das caixas
+(** -> **)[*].style.font-size: 24

@@ -3,7 +3,8 @@
 
 O OpenAPI Contract Fuzzer foi implementado em Python. Seus módulos
 interpretam o contrato, geram e executam requisições e registram a análise
-das respostas com a prioridade de cada achado.
+das respostas com a prioridade de cada achado
+(Figura~\ref{fig:arquitetura-fuzzer}).
 
 \subsection{Do Contrato ao Plano de Execução}
 
@@ -24,14 +25,16 @@ antes das chamadas à API.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.62\linewidth,height=0.67\textheight,
+    \includegraphics[width=\linewidth,height=0.67\textheight,
     keepaspectratio]{Diagrams/system-architecture.png}
-    \caption{Arquitetura interna do OpenAPI Contract Fuzzer. Contrato e
-    parâmetros são transformados em um plano rastreável; as respostas da API
-    são confrontadas com o comportamento documentado, priorizadas pelo sistema
-    \textit{fuzzy} e consolidadas em artefatos auditáveis.}
+    \caption{Arquitetura interna do OpenAPI Contract Fuzzer}
     \label{fig:arquitetura-fuzzer}
 \end{figure}
+
+A Figura~\ref{fig:arquitetura-fuzzer} mostra como contrato e parâmetros são
+transformados em um plano rastreável. As respostas da API são confrontadas
+com o comportamento documentado, priorizadas pelo sistema \textit{fuzzy} e
+consolidadas em artefatos auditáveis.
 
 \subsection{Execução, Análise e Rastreabilidade}
 
@@ -63,7 +66,7 @@ Tabela~\ref{tab:classes-analisador}.
 
 O pós-processamento correlaciona plano, resultado e achado por
 \texttt{case\_id}, constrói assinaturas, seleciona representantes e calcula
-métricas. Cada diretório de campanha reúne \texttt{run\_manifest.json}, plano de
+métricas (Figura~\ref{fig:rastreabilidade-achados}). Cada diretório de campanha reúne \texttt{run\_manifest.json}, plano de
 execução, resultados brutos, achados estruturados, conjunto deduplicado e
 relatórios em Markdown. O manifesto preserva configuração, revisão e estado do
 código, resumos criptográficos do contrato e da árvore-fonte, ambiente, horários, contagens e
@@ -71,16 +74,17 @@ estado da campanha. Cabeçalhos e valores sensíveis são ocultados antes da pub
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.96\linewidth]{Diagrams/run-traceability.png}
-    \caption{Níveis de observação e rastreabilidade dos achados. O
-    \texttt{case\_id} relaciona plano, resposta e classificação; a deduplicação
-    produz assinaturas estritas. O agrupamento posterior em famílias
-    pertence à avaliação da priorização (Etapa 1); na coleta final, a comparação entre
-    campanhas utiliza IDs semânticos.}
+    \includegraphics[width=0.80\linewidth]{Diagrams/run-traceability.png}
+    \caption{Níveis de observação e rastreabilidade dos achados}
     \label{fig:rastreabilidade-achados}
 \end{figure}
 
-Esse conjunto permite rastrear os números do artigo até casos concretos e
+A Figura~\ref{fig:rastreabilidade-achados} mostra esse encadeamento até as
+assinaturas estritas produzidas pela deduplicação. O agrupamento posterior em
+famílias pertence à avaliação da priorização (Etapa~1). Na coleta final, a
+comparação entre campanhas utiliza IDs semânticos.
+
+Os artefatos de cada campanha permitem rastrear os números do artigo até casos concretos e
 distinguir falha da aplicação, falha ambiental e campanha incompleta. As 25
 campanhas da coleta final estão publicadas no repositório do projeto, em
 \path{experiments/tcc-2026/final/},

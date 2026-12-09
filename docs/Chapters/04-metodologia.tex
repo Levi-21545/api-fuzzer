@@ -63,20 +63,22 @@ concorrência, atraso e tempo limite são registrados como parte da configuraç�
 \subsection{Protocolo Experimental e Estratégia de Avaliação}
 
 Cada campanha segue o fluxo contrato, plano, execução, análise e
-pós-processamento. Um manifesto registra identificador do experimento, API,
+pós-processamento (Figura~\ref{fig:ciclo-experimental}). Um manifesto registra identificador do experimento, API,
 repetição, revisão do código, estado Git, resumos criptográficos, ambiente, configuração,
 horários e contagens. O plano e os resultados são correlacionados por
 \texttt{case\_id}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.90\linewidth]{Diagrams/experimental-architecture.png}
-    \caption{Ciclo de uma execução experimental isolada. O script de campanha
-    prepara o alvo descartável e invoca a ferramenta. A ligação HTTP representa a
-    troca de requisições e respostas; os registros incluem a versão e a configuração
-    do alvo antes do agrupamento dos achados.}
+    \includegraphics[width=0.86\linewidth]{Diagrams/experimental-architecture.png}
+    \caption{Ciclo de uma execução experimental isolada}
     \label{fig:ciclo-experimental}
 \end{figure}
+
+A Figura~\ref{fig:ciclo-experimental} mostra que o \textit{script} de campanha
+prepara o alvo descartável e invoca a ferramenta. A ligação HTTP representa a
+troca de requisições e respostas. Os registros incluem a versão e a
+configuração do alvo antes do agrupamento dos achados.
 
 As campanhas da coleta final usaram a mesma configuração dos pilotos. O
 executor percorreu as operações selecionadas, depois das exclusões de cada

@@ -1,19 +1,21 @@
 # Arquitetura interna do OpenAPI Contract Fuzzer
 # d2 --layout elk --pad 32 system-architecture.d2 system-architecture.svg
 
-direction: down
-grid-columns: 1
-grid-gap: 44
+grid-rows: 2
+grid-columns: 2
+horizontal-gap: 48
+vertical-gap: 96
 style.fill: "#FFFFFF"
 
 classes: {
   group: {
+    label.near: top-left
     style: {
       fill: "#FAFAFA"
       stroke: "#90A4AE"
       stroke-width: 2
       border-radius: 10
-      font-size: 18
+      font-size: 24
     }
   }
   input: {
@@ -22,7 +24,7 @@ classes: {
       stroke: "#1565C0"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   planning: {
@@ -31,7 +33,7 @@ classes: {
       stroke: "#F57F17"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   runtime: {
@@ -40,7 +42,7 @@ classes: {
       stroke: "#2E7D32"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   evaluation: {
@@ -49,7 +51,7 @@ classes: {
       stroke: "#7B1FA2"
       stroke-width: 2
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
   evidence: {
@@ -58,7 +60,7 @@ classes: {
       fill: "#ECEFF1"
       stroke: "#455A64"
       stroke-width: 2
-      font-size: 19
+      font-size: 24
     }
   }
   external: {
@@ -68,76 +70,88 @@ classes: {
       stroke-width: 3
       stroke-dash: 3
       border-radius: 8
-      font-size: 20
+      font-size: 24
     }
   }
 }
 
+
 inputs: "Entradas" {
-  grid-columns: 2
-  grid-gap: 36
+  grid-columns: 1
+  vertical-gap: 48
   class: group
 
-  contract: "Contrato OpenAPI\nDefine operações, dados e respostas esperadas" {
+  contract: "Contrato OpenAPI\nDefine operações,\ndados e respostas\nesperadas" {
     shape: document
     class: input
+    width: 290
   }
-  configuration: "Configuração da campanha\nDefine alvo, limites e credenciais" {
+  configuration: "Configuração\nda campanha\nDefine alvo, limites\ne credenciais" {
     class: input
+    width: 290
   }
 }
 
 plan: "Planejamento rastreável" {
-  direction: down
-  class: group
-
-  parser: "Interpretar o contrato\nCria um modelo interno navegável" {
-    class: planning
-  }
-  generation: "Gerar os casos de teste\nCria o caso-base e as mutações L1/L2" {
-    class: planning
-  }
-  selection: "Preparar as operações\nSeleciona o que será testado e resolve a autenticação" {
-    class: planning
-  }
-  builder: "Montar o plano rastreável\nAtribui um case_id a cada requisição" {
-    class: planning
-  }
-}
-
-execution: "Execução" {
+  grid-rows: 2
   grid-columns: 2
-  grid-gap: 48
+  horizontal-gap: 40
+  vertical-gap: 48
   class: group
 
-  runner: "Executar o plano\nEnvia as requisições de forma assíncrona" {
-    class: runtime
+  parser: "Interpretar\no contrato\nCria um modelo\ninterno navegável" {
+    class: planning
+    width: 290
   }
-  target: "API REST avaliada\nRetorna as respostas observadas" {
-    class: external
+  generation: "Gerar os casos\nde teste\nCria o caso-base\ne as mutações L1/L2" {
+    class: planning
+    width: 290
+  }
+  selection: "Preparar as operações\nSeleciona o que será\ntestado e resolve\na autenticação" {
+    class: planning
+    width: 290
+  }
+  builder: "Montar o plano\nrastreável\nAtribui um case_id\na cada requisição" {
+    class: planning
+    width: 290
   }
 }
 
 evaluation: "Avaliação e evidências" {
-  direction: down
   grid-columns: 1
+  vertical-gap: 28
   class: group
 
-  analyzer: "Verificar a conformidade\nCompara cada resposta com o contrato e o caso" {
+  analyzer: "Verificar a conformidade\nCompara cada resposta\ncom o contrato e o caso" {
     class: evaluation
-    width: 700
+    width: 420
   }
-  fuzzy: "Priorizar os achados\nO sistema de inferência difusa atribui uma prioridade técnica auditável" {
+  fuzzy: "Priorizar os achados\nO sistema de inferência fuzzy\natribui uma prioridade\ntécnica auditável" {
     class: evaluation
-    width: 700
+    width: 420
   }
-  postprocess: "Consolidar as ocorrências\nCorrelaciona os casos e reúne observações equivalentes" {
+  postprocess: "Consolidar as ocorrências\nCorrelaciona os casos e reúne\nobservações equivalentes" {
     class: evaluation
-    width: 700
+    width: 420
   }
-  artifacts: "Preservar as evidências\nManifesto, plano, resultados, achados e métricas" {
+  artifacts: "Preservar as evidências\nManifesto, plano, resultados,\nachados e métricas" {
     class: evidence
-    width: 700
+    width: 420
+  }
+}
+
+execution: "Execução" {
+  grid-columns: 1
+  vertical-gap: 48
+  class: group
+
+  runner: "Executar o plano\nEnvia as requisições\nde forma assíncrona" {
+    class: runtime
+    width: 420
+  }
+  target: "API REST avaliada\nRetorna as respostas\nobservadas" {
+    class: external
+    width: 420
   }
 }
 
