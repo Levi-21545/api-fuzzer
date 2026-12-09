@@ -1,6 +1,9 @@
+% Mais de três autores: só o primeiro, seguido de et al. ("and others"),
+% como pede o manual de trabalhos acadêmicos da URI.
+
 @article{zhang2023openproblems,
   author     = {Zhang, Man and Arcuri, Andrea},
-  title      = {Open Problems in Fuzzing RESTful APIs: A Comparison of Tools},
+  title      = {Open Problems in Fuzzing {RESTful} {APIs}: A Comparison of Tools},
   year       = {2023},
   issue_date = {November 2023},
   publisher  = {Association for Computing Machinery},
@@ -10,17 +13,18 @@
   issn       = {1049-331X},
   url        = {https://doi.org/10.1145/3597205},
   doi        = {10.1145/3597205},
-  journal    = {ACM Trans. Softw. Eng. Methodol.},
+  journal    = {ACM Transactions on Software Engineering and Methodology},
   month      = sep,
   articleno  = {144},
   numpages   = {45},
+  pages      = {1--45},
   keywords   = {Automated test generation, SBST, fuzzing, REST, comparison}
 }
 
 @article{meyer1992designbycontract,
   author    = {Meyer, Bertrand},
-  title     = {Applying "Design by Contract"},
-  journal   = {IEEE Computer},
+  title     = {Applying ``{Design by Contract}''},
+  journal   = {Computer},
   year      = {1992},
   volume    = {25},
   number    = {10},
@@ -31,25 +35,29 @@
   publisher = {IEEE Computer Society}
 }
 
-@online{openapi310,
+@misc{openapi310,
   author       = {{OpenAPI Initiative}},
-  title        = {OpenAPI Specification 3.1.0},
+  title        = {{OpenAPI Specification} 3.1.0},
   year         = {2021},
+  howpublished = {Disponível em: \url{https://spec.openapis.org/oas/v3.1.0.html}},
+  note         = {Acesso em: 8 dez. 2026},
   url          = {https://spec.openapis.org/oas/v3.1.0.html},
-  urldate      = {2026-09-04}
+  urldate      = {2026-12-08}
 }
 
-@online{jsonschema202012,
+@misc{jsonschema202012,
   author       = {{JSON Schema}},
-  title        = {JSON Schema 2020-12},
+  title        = {{JSON Schema} 2020-12},
   year         = {2022},
+  howpublished = {Disponível em: \url{https://json-schema.org/draft/2020-12/json-schema-core}},
+  note         = {Acesso em: 8 dez. 2026},
   url          = {https://json-schema.org/draft/2020-12/json-schema-core},
-  urldate      = {2026-09-04}
+  urldate      = {2026-12-08}
 }
 
 @misc{rfc9110,
   author       = {Fielding, Roy T. and Nottingham, Mark and Reschke, Julian},
-  title        = {HTTP Semantics},
+  title        = {{HTTP} Semantics},
   year         = {2022},
   howpublished = {RFC 9110},
   doi          = {10.17487/RFC9110},
@@ -92,19 +100,20 @@
 
 @article{golmohammadi2023rest,
   author  = {Golmohammadi, Amid and Zhang, Man and Arcuri, Andrea},
-  title   = {Testing RESTful APIs: A Survey},
+  title   = {Testing {RESTful} {APIs}: A Survey},
   journal = {ACM Transactions on Software Engineering and Methodology},
   year    = {2023},
   volume  = {33},
   number  = {1},
   articleno = {27},
+  pages   = {1--41},
   doi     = {10.1145/3617175},
   url     = {https://doi.org/10.1145/3617175}
 }
 
 @inproceedings{atlidakis2019restler,
   author    = {Atlidakis, Vaggelis and Godefroid, Patrice and Polishchuk, Marina},
-  title     = {RESTler: Stateful REST API Fuzzing},
+  title     = {{RESTler}: Stateful {REST} {API} Fuzzing},
   booktitle = {2019 IEEE/ACM 41st International Conference on Software Engineering (ICSE)},
   year      = {2019},
   pages     = {748--758},
@@ -113,8 +122,8 @@
 }
 
 @inproceedings{martinlopez2020restest,
-  author    = {Martin-Lopez, Alberto and Segura, Sergio and Ruiz-Cortes, Antonio},
-  title     = {RESTest: Black-Box Constraint-Based Testing of RESTful Web APIs},
+  author    = {Martin-Lopez, Alberto and Segura, Sergio and Ruiz-Cort{\'e}s, Antonio},
+  title     = {{RESTest}: Black-Box Constraint-Based Testing of {RESTful} Web {APIs}},
   booktitle = {Service-Oriented Computing},
   year      = {2020},
   series    = {Lecture Notes in Computer Science},
@@ -126,19 +135,20 @@
 
 @misc{hatfielddodds2021schemathesis,
   author       = {Hatfield-Dodds, Zac and Dygalo, Dmitry},
-  title        = {Deriving Semantics-Aware Fuzzers from Web API Schemas},
+  title        = {Deriving Semantics-Aware Fuzzers from Web {API} Schemas},
   year         = {2021},
+  howpublished = {arXiv:2112.10328},
   eprint       = {2112.10328},
   archiveprefix = {arXiv},
-  primaryclass = {cs.SE},
+  primaryclass = {cs.CR},
   doi          = {10.48550/arXiv.2112.10328},
   url          = {https://arxiv.org/abs/2112.10328},
   note         = {Apresentado como pôster na ICSE 2022}
 }
 
 @inproceedings{corradini2022resttestgen,
-  author    = {Corradini, Davide and Zampieri, Amedeo and Pasqua, Michele and Ceccato, Mariano},
-  title     = {RestTestGen: An Extensible Framework for Automated Black-box Testing of RESTful APIs},
+  author    = {Corradini, Davide and others},
+  title     = {{RestTestGen}: An Extensible Framework for Automated Black-box Testing of {RESTful} {APIs}},
   booktitle = {2022 IEEE International Conference on Software Maintenance and Evolution (ICSME)},
   year      = {2022},
   pages     = {504--508},
@@ -147,8 +157,8 @@
 }
 
 @inproceedings{corradini2021comparison,
-  author    = {Corradini, Davide and Zampieri, Amedeo and Pasqua, Michele and Ceccato, Mariano},
-  title     = {Empirical Comparison of Black-box Test Case Generation Tools for RESTful APIs},
+  author    = {Corradini, Davide and others},
+  title     = {Empirical Comparison of Black-box Test Case Generation Tools for {RESTful} {APIs}},
   booktitle = {2021 IEEE 21st International Working Conference on Source Code Analysis and Manipulation (SCAM)},
   year      = {2021},
   pages     = {226--236},
@@ -175,6 +185,7 @@
   year    = {2014},
   volume  = {2014},
   articleno = {316014},
+  pages   = {1--9},
   doi     = {10.1155/2014/316014},
   url     = {https://doi.org/10.1155/2014/316014}
 }
