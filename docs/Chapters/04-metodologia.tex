@@ -148,7 +148,11 @@ Três instâncias de modelo de linguagem avaliaram as fichas em contextos
 separados, sem ver as avaliações umas das outras. Prevaleceu a decisão da
 maioria; quando não houve maioria, uma quarta instância decidiu, também sem
 acesso ao FIS. No Meilisearch, ela recebeu apenas as fichas; no
-desenvolvimento, recebeu também os votos das sete famílias que decidiu.
+desenvolvimento, recebeu também os votos das sete famílias que decidiu. O uso
+de modelos de linguagem como avaliadores, conhecido como
+\textit{LLM-as-a-judge}, alcança concordância com preferências humanas
+próxima à observada entre humanos, mas está sujeito a vieses, como o de
+verbosidade \cite{zheng2023judging}.
 
 As instâncias usaram os modelos GPT-5.6 Sol e GPT-5.6 Terra (identificadores
 \texttt{gpt-5.6-sol} e \texttt{gpt-5.6-terra}, sem \textit{snapshot} datado),
@@ -175,7 +179,10 @@ espelho em \url{https://github.com/Levi-21545/api-fuzzer}.}, em
 \path{experiments/tcc-2026/fis-evaluation/}.
 
 As instâncias são de uma mesma família de modelos, e seus julgamentos são
-correlacionados. Além disso, os critérios descrevem em texto as mesmas
+correlacionados. Modelos semelhantes tendem a errar nos mesmos casos, e essa
+semelhança aumenta com a capacidade dos modelos \cite{goel2025greatmodels},
+de modo que a concordância entre as instâncias não equivale a uma validação
+independente. Além disso, os critérios descrevem em texto as mesmas
 decisões que orientaram a revisão do FIS, ainda que sem suas regras,
 parâmetros ou escores. Por isso, a comparação mede a consistência do FIS com
 esses critérios em dados que ficaram fora do ajuste, e não a qualidade da
@@ -207,7 +214,10 @@ balanceada consideram apenas as classes presentes, pois a referência não teve
 famílias \texttt{HIGH}. Famílias indeterminadas são contadas à parte e ficam
 fora dessas métricas. Cada família entra uma única vez na comparação.
 
-Para conferir a referência, o autor classificou às cegas, com as mesmas
+A confiabilidade de modelos de linguagem como avaliadores varia conforme a
+tarefa e a propriedade avaliada, e recomenda-se validá-los contra julgamentos
+humanos \cite{bavaresco2025llmjudges}. Para conferir a
+referência, o autor classificou às cegas, com as mesmas
 fichas e critérios, as 38 famílias sustentadas do Meilisearch que não são de
 credencial inválida, sem ver as saídas do FIS nem os votos. Como o autor
 projetou o FIS, essa conferência não é independente; ela indica em quais

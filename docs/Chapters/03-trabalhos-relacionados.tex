@@ -8,7 +8,11 @@ ferramentas não foram executadas neste estudo.
 
 Foram selecionados Schemathesis, RESTler, RESTest e RestTestGen porque possuem
 fontes primárias acessíveis e cobrem decisões diretamente relacionadas ao
-projeto. A comparação observa: formato de contrato e acesso \textit{black-box} ou
+projeto. O EvoMaster, \textit{fuzzer} de APIs Web baseado em busca, foi
+concebido para o teste \textit{white-box} e também possui um modo
+\textit{black-box} \cite{arcuri2025evomaster}, mas a comparação manteve as
+ferramentas cujas fontes tratam do teste guiado só pelo contrato.
+A comparação observa: formato de contrato e acesso \textit{black-box} ou
 \textit{white-box}; geração válida, inválida e com estado; oráculos e classes de falha;
 artefatos, reprodução e deduplicação; priorização de resultados; e relação
 declarada com integração contínua.
@@ -132,7 +136,11 @@ sequências com estado e redução de resultados já aparecem nesses trabalhos. 
 comparação também mostra que ``priorização'' tem três sentidos diferentes:
 escolher operações e valores durante a geração, guiar a busca por sequências
 ou ordenar os achados depois que a execução terminou. Este projeto trabalha no
-terceiro sentido.
+terceiro sentido. Em uma linha próxima, o DAST-AI usa um modelo de linguagem
+como oráculo semântico depois da execução para reduzir falsos positivos em
+testes de autorização e autenticação de APIs REST, com avaliação que inclui o
+VAmPI \cite{melo2026dastai}. Aqui, a ordenação usa regras \textit{fuzzy}
+explícitas, sem modelo de linguagem na triagem.
 
 O estudo examina, portanto, uma combinação específica: \textit{fuzzing}
 \textit{black-box} orientado por OpenAPI, achados rastreáveis, deduplicação e
