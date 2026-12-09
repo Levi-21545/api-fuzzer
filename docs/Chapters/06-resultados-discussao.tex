@@ -228,17 +228,15 @@ RealWorld, os IDs vistos uma única vez vêm de uma só operação em cada API e
 surgem um por campanha: a resposta inclui o nome do usuário criado naquela
 campanha, o que muda o ID a cada execução mesmo com o comportamento igual.
 
-Essa variação não vem do plano de execução. Nas cinco campanhas de cada API, o
-plano foi o mesmo, com duas exceções no caminho das requisições: o nome do
-usuário criado na autenticação de cada campanha entra em 16 requisições do
-VAmPI, e um identificador aleatório gerado para um parâmetro no formato UUID
-entra em uma da crAPI. A diferença está nas
-respostas, que trazem campos dinâmicos, como nomes de usuário,
-identificadores e tempos. Por isso, a presença entre campanhas mede
-principalmente a robustez da assinatura a esses campos, mais do que a
-ferramenta. A normalização adicional do ID semântico foi definida só para os
-dois campos do Meilisearch. Campos equivalentes das outras APIs, como o nome
-do usuário no VAmPI e no RealWorld, não foram normalizados.
+Essa variação não vem do plano de execução, que foi o mesmo nas cinco
+campanhas de cada API. As exceções são o nome do usuário criado na
+autenticação, presente em 16 requisições do VAmPI, e um UUID aleatório em uma
+requisição da crAPI. A diferença está nas respostas, que trazem campos
+dinâmicos como nomes de usuário, identificadores e tempos. A presença entre
+campanhas mede, portanto, mais a robustez da assinatura a esses campos do que
+a ferramenta. A normalização extra do ID semântico cobre só dois campos do
+Meilisearch, e campos equivalentes, como o nome do usuário no VAmPI e no
+RealWorld, não foram normalizados.
 
 A Tabela~\ref{tab:prioridade-final} descreve a prioridade atribuída, usando o
 maior escore dos casos de cada assinatura estrita em cada campanha. Ao todo,

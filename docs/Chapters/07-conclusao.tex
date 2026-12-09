@@ -49,25 +49,19 @@ linguagem da mesma família, com baixa concordância na faixa e sem famílias
 Na coleta final, os escores são apenas descritivos. Os resultados não confirmam
 vulnerabilidades nem estimam impacto real.
 
-Os trabalhos futuros decorrem desses limites. A referência produzida por
-modelo de linguagem exige avaliação por especialistas humanos
-independentes. As dificuldades
-com estado, como as observadas na crAPI, pedem tratamento de dependências entre
-operações e de identificadores dinâmicos. Uma normalização genérica dos
-campos dinâmicos das respostas, no lugar da definida só para o
-Meilisearch, tornaria a medida de estabilidade menos dependente de cada API. A cobertura parcial do contrato
-motiva suporte a mais recursos de OpenAPI. Casos-base montados com os
-exemplos do próprio contrato, quando existirem, no lugar de valores mínimos
-como ``A'' e ``0'', deixariam a entrada-base mais próxima do uso real da API.
-Entradas realmente contínuas,
-como a proporção de casos com falha numa operação e a recorrência entre
-campanhas, dariam ao FIS um papel que uma tabela de regras não cumpre. Com
-achados rotulados, um sistema neuro-\textit{fuzzy} como o ANFIS
-\cite{jang1993anfis} poderia ajustar as funções de pertinência a partir de
-exemplos, em vez de fixá-las à mão. A ausência de comparação
-experimental pede uma avaliação com outras ferramentas sob o mesmo protocolo.
-A integração contínua, ainda fora da implementação avaliada, é um próximo
-contexto de uso a testar.
+Os trabalhos futuros decorrem desses limites. A referência de prioridade
+precisa de especialistas humanos independentes. A crAPI mostrou a necessidade
+de tratar dependências entre operações e identificadores dinâmicos. Uma
+normalização genérica dos campos dinâmicos tornaria a estabilidade menos
+dependente de cada API. Mais recursos de OpenAPI ampliariam a cobertura do
+contrato, e casos-base com os exemplos do próprio contrato, no lugar de valores
+como ``A'' e ``0'', aproximariam a entrada-base do uso real. No FIS, entradas
+contínuas, como a proporção de casos com falha numa operação e a recorrência
+entre campanhas, dariam à lógica \textit{fuzzy} um papel que uma tabela de
+regras não cumpre. Com achados rotulados, o ANFIS \cite{jang1993anfis} poderia
+ajustar as funções de pertinência a partir de exemplos. Faltam ainda a
+comparação com outras ferramentas sob o mesmo protocolo e o uso em integração
+contínua.
 
 A principal lição foi que o primeiro modelo repetia o status HTTP: tempo e
 tamanho da resposta não ajudaram a distinguir prioridades. O que mudou a

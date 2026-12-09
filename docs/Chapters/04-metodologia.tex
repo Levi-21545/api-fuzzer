@@ -143,18 +143,15 @@ credencial ausente ou inválida. Respostas agrupadas na mesma assinatura ou
 família são equivalentes, mas podem ter causas diferentes.
 
 Para avaliar a prioridade na Etapa 1, foi construída uma referência
-independente do FIS. Cada família foi apresentada em uma ficha com o contrato,
-a requisição, a resposta e o número de repetições em que apareceu; a ficha
-omitia a classificação do analisador, o escore, a faixa e as regras do FIS.
-Três instâncias de modelo de linguagem avaliaram as fichas em contextos
-separados, sem ver as avaliações umas das outras. Prevaleceu a decisão da
-maioria; quando não houve maioria, uma quarta instância decidiu, também sem
-acesso ao FIS. No Meilisearch, ela recebeu apenas as fichas; no
-desenvolvimento, recebeu também os votos das sete famílias que decidiu. O uso
-de modelos de linguagem como avaliadores, conhecido como
-\textit{LLM-as-a-judge}, alcança concordância com preferências humanas
-próxima à observada entre humanos, mas está sujeito a vieses, como o de
-verbosidade \cite{zheng2023judging}.
+independente do FIS. Cada família virou uma ficha com contrato, requisição,
+resposta e número de repetições, sem a classificação, o escore, a faixa ou as
+regras do FIS. Três instâncias de modelo de linguagem avaliaram as fichas
+separadamente, e prevaleceu a maioria. Sem maioria, uma quarta instância
+decidiu, também sem acesso ao FIS. No desenvolvimento, ela viu os votos das
+sete famílias que decidiu, e no Meilisearch, só as fichas. Modelos de
+linguagem usados como avaliadores (\textit{LLM-as-a-judge}) concordam com
+preferências humanas quase tanto quanto humanos entre si, mas têm vieses, como
+o de verbosidade \cite{zheng2023judging}.
 
 As instâncias usaram os modelos GPT-5.6 Sol e GPT-5.6 Terra (identificadores
 \texttt{gpt-5.6-sol} e \texttt{gpt-5.6-terra}, sem \textit{snapshot} datado),
@@ -190,21 +187,18 @@ parâmetros ou escores. Por isso, a comparação mede a consistência do FIS com
 esses critérios em dados que ficaram fora do ajuste, e não a qualidade da
 priorização em si.
 
-Na Etapa 1, o FIS é comparado com uma linha de base que usa apenas o desvio do
-status HTTP, a informação que dominava o modelo inicial: status documentado recebe
-\texttt{LOW}, status não documentado recebe \texttt{MEDIUM} e erro 5xx ou
-ausência de resposta recebe \texttt{HIGH}. Essa regra eleva toda rejeição
-não documentada, mesmo quando a API rejeitou corretamente. O modelo inicial
-não foi executado no Meilisearch; ele é representado pela linha de base de
-status, que no desenvolvimento produziu exatamente as mesmas faixas nas 161
-famílias. O FIS também é comparado com a classe majoritária, que atribui
-\texttt{LOW} a todas as famílias, e com uma tabela de regras escrita na
-avaliação de desenvolvimento. Essa tabela usa as mesmas informações do FIS,
-mas leva cada situação direto a uma faixa, sem lógica \textit{fuzzy} (última
-coluna da Tabela~\ref{tab:entradas-fis}). A comparação com ela separa o efeito
-das novas informações do efeito da inferência \textit{fuzzy}. As abordagens recebem as
-mesmas famílias como entrada, e cada família recebe o maior escore entre os seus
-membros, como em uma triagem. 
+Na Etapa 1, o FIS é comparado com três alternativas, aplicadas às mesmas
+famílias. Cada família recebe o maior escore entre seus membros, como em uma
+triagem. A primeira é a linha de base de status: status documentado recebe
+\texttt{LOW}, não documentado recebe \texttt{MEDIUM}, e 5xx ou ausência de
+resposta recebe \texttt{HIGH}. Ela eleva toda rejeição não documentada, mesmo
+quando a API rejeitou corretamente. O modelo inicial não foi executado no
+Meilisearch e é representado por essa regra, que no desenvolvimento produziu
+as mesmas faixas nas 161 famílias. A segunda é a classe majoritária, que dá
+\texttt{LOW} a todas as famílias. A terceira é uma tabela de regras escrita na
+avaliação de desenvolvimento, com as mesmas informações do FIS e sem lógica
+\textit{fuzzy} (última coluna da Tabela~\ref{tab:entradas-fis}). Ela separa o
+efeito das novas informações do efeito da inferência \textit{fuzzy}.
 
 A análise registra a matriz de confusão, a
 acurácia, a acurácia balanceada (média da taxa de acerto de cada classe), o
