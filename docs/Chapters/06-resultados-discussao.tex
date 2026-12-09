@@ -423,9 +423,11 @@ O coletor trata como protegida toda operação com algum requisito de segurança
 declarado, inclusive o requisito vazio, que em OpenAPI torna a autenticação
 opcional. Na crAPI, isso produziu um achado \texttt{HIGH} em uma operação que
 o contrato declara como de acesso livre. O \textit{fuzzer} também não muta
-parâmetros de caminho e, nos testes de credencial, preenche-os com um valor
-fixo. Na crAPI, esse valor fez a rota de consulta de pedidos responder 404, e o
-acesso sem credencial descrito no desafio 14 não foi observado.
+parâmetros de caminho. Nos testes de credencial, usa o valor do usuário
+autenticado quando o nome do parâmetro coincide, como \texttt{username} no
+VAmPI, e um valor fixo nos demais casos. Na crAPI, o valor fixo fez a rota
+de consulta de pedidos responder 404, e o acesso sem credencial descrito no
+desafio 14 não foi observado.
 
 Em conjunto, os resultados mostram que o fluxo organiza as evidências para
 triagem nas cinco APIs estudadas. Esse resultado depende dos recortes dos
