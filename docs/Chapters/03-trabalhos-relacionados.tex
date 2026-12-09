@@ -1,21 +1,14 @@
 % TCC — Trabalhos Relacionados
 \section{Trabalhos Relacionados}\label{sec:relacionados}
 
-Esta seção compara como quatro ferramentas guiadas por contrato geram testes
-e organizam seus resultados. A comparação é feita a partir das publicações de
-cada ferramenta, nas versões e nos experimentos que elas descrevem; as
-ferramentas não foram executadas neste estudo.
-
-Foram selecionados Schemathesis, RESTler, RESTest e RestTestGen porque possuem
-fontes primárias acessíveis e cobrem decisões diretamente relacionadas ao
-projeto. O EvoMaster, \textit{fuzzer} de APIs Web baseado em busca, foi
+Esta seção compara, a partir das publicações de cada ferramenta, como quatro
+ferramentas guiadas por contrato geram testes e organizam seus resultados.
+Elas não foram executadas neste estudo. Foram selecionados Schemathesis,
+RESTler, RESTest e RestTestGen porque possuem fontes primárias acessíveis e
+cobrem decisões diretamente relacionadas ao projeto. O EvoMaster, \textit{fuzzer} de APIs Web baseado em busca, foi
 concebido para o teste \textit{white-box} e também possui um modo
 \textit{black-box} \cite{arcuri2025evomaster}, mas a comparação manteve as
 ferramentas cujas fontes tratam do teste guiado só pelo contrato.
-A comparação observa: formato de contrato e acesso \textit{black-box} ou
-\textit{white-box}; geração válida, inválida e com estado; oráculos e classes de falha;
-artefatos, reprodução e deduplicação; priorização de resultados; e relação
-declarada com integração contínua.
 
 \subsection{Estratégias de geração e tratamento de estado}
 
@@ -24,16 +17,13 @@ formas diferentes. RESTler compila Swagger/OpenAPI em uma gramática,
 infere dependências produtor--consumidor e usa valores extraídos das respostas
 para formar sequências com estado. Os resultados da execução permitem descartar
 sequências inviáveis e explorar os estados alcançados
-\cite{atlidakis2019restler}. Seu ponto central é a ordem entre operações e a
-propagação de recursos dinâmicos.
+\cite{atlidakis2019restler}.
 
 RESTest trabalha no nível de uma operação por caso. Ele gera entradas nominais
 e variantes inválidas e pode enriquecer OpenAPI com IDL4OAS para expressar
 dependências entre parâmetros que o contrato comum não contém. A geração
 baseada em restrições tenta satisfazer ou violar deliberadamente essas
-dependências \cite{martinlopez2020restest}. Para o RESTest, portanto,
-dependência é sobretudo uma relação entre parâmetros da mesma requisição; a
-exploração de sequências entre operações fica em segundo plano no artigo-base.
+dependências \cite{martinlopez2020restest}.
 
 Schemathesis deriva geradores e propriedades de OpenAPI ou GraphQL por meio de
 teste baseado em propriedades. A fonte descreve geração de entradas válidas e
@@ -50,8 +40,7 @@ Essas diferenças produzem custos e alcances distintos. No estudo comparativo
 de Corradini et al., RestTestGen, RESTler, bBOXRT e RESTest foram avaliados em
 14 serviços com versões e configurações de 2021; Schemathesis não integrou esse
 corpus. Robustez da ferramenta, enumeração de sequências e diversidade de dados
-competiram pelo mesmo orçamento de teste \cite{corradini2021comparison}. Esses
-resultados mostram os compromissos entre as estratégias naquele cenário de 2021.
+competiram pelo mesmo orçamento de teste \cite{corradini2021comparison}.
 
 \subsection{Oráculos, evidências e triagem}
 
@@ -140,10 +129,6 @@ terceiro sentido. Em uma linha próxima, o DAST-AI usa um modelo de linguagem
 como oráculo semântico depois da execução para reduzir falsos positivos em
 testes de autorização e autenticação de APIs REST, com avaliação que inclui o
 VAmPI \cite{melo2026dastai}. Aqui, a ordenação usa regras \textit{fuzzy}
-explícitas, sem modelo de linguagem na triagem.
-
-O estudo examina, portanto, uma combinação específica: \textit{fuzzing}
-\textit{black-box} orientado por OpenAPI, achados rastreáveis, deduplicação e
-prioridade \textit{fuzzy} depois da execução. Como o projeto não foi executado
-lado a lado com as ferramentas desta seção, os resultados não permitem dizer
+explícitas, sem modelo de linguagem na triagem. Como o projeto não foi
+executado lado a lado com essas ferramentas, os resultados não permitem dizer
 que ele tem maior cobertura ou eficácia do que elas.

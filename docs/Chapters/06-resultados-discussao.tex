@@ -2,10 +2,9 @@
 \section{Resultados e Discussão}\label{sec:resultados}
 
 Os resultados seguem as duas etapas da metodologia. Na Etapa 1, os pilotos
-mostraram onde a priorização inicial falhava, a auditoria orientou a revisão
-do modelo, e o modelo revisado foi validado em uma API fora do
-desenvolvimento. Na Etapa 2, a coleta final avaliou execução, deduplicação e
-estabilidade nas cinco aplicações.
+mostraram onde a priorização inicial falhava, e o modelo revisado foi validado
+em uma API fora do desenvolvimento. Na Etapa 2, a coleta final avaliou
+execução, deduplicação e estabilidade nas cinco aplicações.
 
 \subsection{Caracterização dos Pilotos e dos Níveis de Mutação}
 
@@ -16,11 +15,11 @@ produziu 265 assinaturas estritas, reunidas em 161 famílias. A referência cega
 distribuiu essas famílias em 99 \texttt{LOW}, 59 \texttt{MEDIUM} e 3
 \texttt{HIGH}.
 
-O Nível 0 mostrou o comportamento normal de cada operação; o Nível 1 isolou o
-efeito de cada operador; e o Nível 2 trouxe respostas mais variadas,
-principalmente na crAPI. As combinações revelaram \textit{contract drift}, respostas
-incompatíveis e variações de robustez, mas nenhuma família \texttt{HIGH}
-dependeu exclusivamente delas.
+O Nível 0 mostrou o comportamento normal de cada operação, e o Nível 1, o
+efeito de cada operador. O Nível 2 trouxe respostas mais variadas,
+principalmente na crAPI. As combinações revelaram \textit{contract drift},
+respostas incompatíveis e variações de robustez, mas nenhuma família
+\texttt{HIGH} dependeu exclusivamente delas.
 
 \subsection{Auditoria e Revisão do Modelo de Priorização}
 \label{sec:revisao-fis}
@@ -44,11 +43,10 @@ credencial ausente ou inválida. A Seção~\ref{sec:fis} descreve as entradas, a
 regras e os limiares da versão revisada.
 
 No conjunto de desenvolvimento, o modelo revisado reproduziu as 161 faixas da
-referência, com macro-F1 1,000 e erro ordinal zero. Esse resultado mostra que
-a implementação expressa os critérios, mas a mesma amostra serviu para
-diagnosticar e revisar o modelo; ele não indica, sozinho, que o modelo
-funciona em outras APIs. Por isso, regras e parâmetros foram fixados antes da
-avaliação externa.
+referência, com macro-F1 1,000 e erro ordinal zero. Como essa amostra serviu
+para diagnosticar e revisar o modelo, o resultado só mostra que a
+implementação expressa os critérios. Por isso, regras e parâmetros foram
+fixados antes da avaliação externa.
 
 \subsection{Validação Externa no Meilisearch}\label{sec:validacao-meili}
 
@@ -119,20 +117,15 @@ critérios escritos e deixou de elevar rejeições corretas, o principal erro do
 modelo inicial. Eles não mostram que o FIS acerta a faixa \texttt{MEDIUM}.
 
 A tabela de regras acertou 118 das 122 famílias no Meilisearch
-(Tabela~\ref{tab:recortes-fis}) e 156 das 161 no desenvolvimento.
-
-Ela e o FIS só divergiram em duas famílias: mutações válidas rejeitadas com
+(Tabela~\ref{tab:recortes-fis}) e 156 das 161 no desenvolvimento. Ela e o
+FIS só divergiram em duas famílias: mutações válidas rejeitadas com
 400 não documentado, em operações com corpo. A referência e o FIS deram
 \texttt{MEDIUM}; a tabela de regras deu \texttt{LOW}, porque não tem linha
 própria para esse caso e o trata como os demais 4xx
 (Tabela~\ref{tab:entradas-fis}). Os cinco erros da tabela no desenvolvimento
-foram do mesmo tipo.
-
-A diferença entre as duas vem, portanto, de uma regra, e não da inferência
-\textit{fuzzy}: o ganho sobre a linha de base de status veio das novas
-informações usadas nas entradas. A tabela de regras também pode servir de
-ponto de partida para escrever e testar novos conjuntos de regras antes de
-levá-los ao FIS.
+foram do mesmo tipo. A diferença entre as duas vem, portanto, de uma regra, e
+não da inferência \textit{fuzzy}: o ganho sobre a linha de base de status veio
+das novas informações usadas nas entradas.
 
 A própria referência varia mais na faixa do que na validade. As três
 instâncias concordaram sobre a validade em 120 das 134 famílias, mas deram a
@@ -166,9 +159,8 @@ compatíveis com o contrato, separadas dos 4.000 achados brutos. A redução de
 campanhas.
 
 As 570 requisições restantes (7.175 $-$ 2.605 $-$ 4.000) receberam respostas
-2xx conformes ao contrato: VAmPI 50, Petclinic 35, crAPI 75, RealWorld 35 e
-Meilisearch 375. A coincidência com os 570 IDs semânticos apresentados adiante
-é apenas numérica.
+2xx conformes ao contrato. A coincidência com os 570 IDs semânticos
+apresentados adiante é apenas numérica.
 
 \begin{table}[H]
 \centering
@@ -193,15 +185,13 @@ As diferenças de redução dependem do contrato e dos comportamentos observados
 No Petclinic REST, várias requisições produziram a mesma resposta
 normalizada, enquanto em VAmPI e RealWorld cada achado de uma campanha teve
 resposta própria. A redução de 0\% nessas duas APIs vale dentro de cada
-campanha; a repetição entre campanhas é medida pelos IDs semânticos. Os totais
-também refletem números diferentes de operações e caminhos excluídos, e por
-isso não comparam a qualidade das aplicações.
+campanha; a repetição entre campanhas é medida pelos IDs semânticos.
 
 Para a análise entre campanhas, a união dos IDs semânticos totalizou 570.
 A Tabela~\ref{tab:presenca-final} conta cada ID no máximo uma vez por campanha.
-Dos 570 IDs, 441 apareceram nas cinco repetições da respectiva API, 12 em quatro,
-18 em três, 24 em duas e 75 em apenas uma. Pelo critério de pelo menos quatro
-campanhas, 453 IDs atenderam à definição operacional de estabilidade.
+Dos 570 IDs, 441 apareceram nas cinco repetições da respectiva API. Pelo
+critério de estabilidade, que exige presença em pelo menos quatro campanhas,
+453 IDs foram estáveis.
 
 \begin{table}[H]
 \centering
@@ -224,9 +214,8 @@ Petclinic REST e Meilisearch tiveram todos os IDs presentes nas cinco campanhas.
 A proporção presente em pelo menos quatro foi de 54,5\% em VAmPI, 60,8\% na
 crAPI e 70,6\% no RealWorld. Na crAPI concentraram-se 65 dos 75 IDs observados
 uma única vez, 47 deles em \texttt{POST /identity/api/auth/signup}. Em VAmPI e
-RealWorld, os IDs vistos uma única vez vêm de uma só operação em cada API e
-surgem um por campanha: a resposta inclui o nome do usuário criado naquela
-campanha, o que muda o ID a cada execução mesmo com o comportamento igual.
+RealWorld, eles vêm de uma só operação, cuja resposta inclui o nome do usuário
+criado em cada campanha.
 
 Essa variação não vem do plano de execução, que foi o mesmo nas cinco
 campanhas de cada API. As exceções são o nome do usuário criado na
@@ -244,8 +233,7 @@ maior escore dos casos de cada assinatura estrita em cada campanha. Ao todo,
 receberam \texttt{HIGH}. Em 16 das 2.460 assinaturas coexistiram casos de faixas
 diferentes; três IDs semânticos da crAPI variaram de faixa entre campanhas.
 Essas diferenças são compatíveis com entradas distintas para o FIS, que
-considera a requisição e a evidência além da resposta. Achados com as mesmas
-entradas do FIS receberam sempre o mesmo escore no conjunto analisado.
+considera a requisição e a evidência além da resposta.
 
 \begin{table}[H]
 \centering
@@ -308,9 +296,8 @@ exigir exatamente 10 dígitos.
 
 Em \texttt{POST /users}, o caso-base envia apenas \texttt{username}, único
 campo obrigatório do esquema. O serviço recusa usuários sem papel, e a exceção
-também resulta em 500. Como no caso anterior, o contrato não declara a
-exigência de papel, e a API responde 500 em vez de 400. Nos dois casos,
-portanto, o caso-base era válido pelo contrato, e a recusa vem de regras do
+também resulta em 500, sem que o contrato declare essa exigência. Nos dois
+casos, o caso-base era válido pelo contrato, e a recusa vem de regras do
 servidor que o contrato não publica.
 
 Na crAPI, o teste sem credencial recebeu 200 e a mesma resposta, uma imagem
@@ -335,8 +322,7 @@ nas cinco campanhas e os achados que elas produziram.
 Um item foi considerado detectado quando um desses achados mostra o
 comportamento que a fonte descreve. Não basta haver achado na operação: em
 vários itens, os achados tratam de outro problema, como um corpo de resposta
-fora do esquema. Como o \textit{fuzzer} só registra o que contradiz o
-contrato, o comportamento descrito precisa aparecer como uma divergência.
+fora do esquema.
 
 Os itens não detectados foram separados em quatro grupos, contados na
 Tabela~\ref{tab:vulnerabilidades}:
@@ -417,11 +403,9 @@ no processo é tratar cada etapa como a coleta final: versionar as campanhas no
 formato do pacote publicado e gerar por \textit{script}, a partir delas, as
 fichas das famílias e os escores.
 
-O coletor trata como protegida toda operação com algum requisito de segurança
-declarado, inclusive o requisito vazio, que em OpenAPI torna a autenticação
-opcional. Na crAPI, isso produziu um achado \texttt{HIGH} em uma operação que
-o contrato declara como de acesso livre. O \textit{fuzzer} também não muta
-parâmetros de caminho. Nos testes de credencial, usa o valor do usuário
+Além da regra do coletor para o requisito de segurança vazio
+(Seção~\ref{sec:achados-high}), o \textit{fuzzer} não muta parâmetros de
+caminho. Nos testes de credencial, usa o valor do usuário
 autenticado quando o nome do parâmetro coincide, como \texttt{username} no
 VAmPI, e um valor fixo nos demais casos. Na crAPI, o valor fixo fez a rota
 de consulta de pedidos responder 404, e o acesso sem credencial descrito no

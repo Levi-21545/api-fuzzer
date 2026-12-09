@@ -4,9 +4,8 @@
 O OpenAPI Contract Fuzzer lê o contrato, gera requisições e compara as
 respostas com o que está documentado. Cada requisição recebe um identificador,
 \texttt{case\_id}, que liga o plano ao resultado e ao achado. A ferramenta
-agrupa achados equivalentes e usa um sistema de inferência \textit{fuzzy}
-(FIS) para definir a ordem de inspeção, conforme detalhado na
-Seção~\ref{sec:desenvolvimento}.
+agrupa achados equivalentes e usa o FIS para definir a ordem de inspeção
+(Seção~\ref{sec:desenvolvimento}).
 
 A avaliação usa execuções locais controladas e tem duas etapas. Na
 \textbf{Etapa 1 --- avaliação da priorização}, quatro aplicações orientaram a
@@ -33,10 +32,8 @@ dependesse da execução anterior. Todas as campanhas usaram a mesma revisão do
 do Meilisearch feitas na Etapa 1 ficaram fora dessas 25 execuções.
 
 As repetições verificam se as respostas e os achados se mantêm depois do
-reinício. Com o mesmo contrato, revisão e configuração, o plano de requisições
-tende a ser o mesmo. Ainda assim, os scripts de campanha, responsáveis por
-preparar cada API e chamar a ferramenta, podem gerar novas credenciais.
-O estado da aplicação e falhas transitórias também podem mudar os resultados.
+reinício. Credenciais novas, o estado da aplicação e falhas transitórias podem
+mudar os resultados.
 
 \subsection{Geração dos Testes e Níveis de Mutação}
 
@@ -55,18 +52,14 @@ mutação. Três níveis organizam a exploração:
     independente do limite de L1, cujos casos também são executados.
 \end{itemize}
 
-Essa progressão distingue comportamento nominal, efeito individual e interação
-entre mutações. O plano também inclui, quando habilitados, testes de operações
+O plano também inclui, quando habilitados, testes de operações
 protegidas sem credencial ou com credencial inválida. Limites de casos,
 concorrência, atraso e tempo limite são registrados como parte da configuração.
 
 \subsection{Protocolo Experimental e Estratégia de Avaliação}\label{sec:protocolo}
 
 Cada campanha segue o fluxo contrato, plano, execução, análise e
-pós-processamento (Figura~\ref{fig:ciclo-experimental}). Um manifesto registra identificador do experimento, API,
-repetição, revisão do código, estado Git, resumos criptográficos, ambiente, configuração,
-horários e contagens. O plano e os resultados são correlacionados por
-\texttt{case\_id}.
+pós-processamento (Figura~\ref{fig:ciclo-experimental}).
 
 \begin{figure}[H]
     \centering
@@ -95,18 +88,13 @@ VAmPI excluiu a operação de recriação do banco; Petclinic excluiu o caminho
 \texttt{/oops}, definido para falhar. No Meilisearch, as exclusões abrangeram
 formatos de entrada não suportados, recursos ou integrações ausentes e operações
 que alterariam o índice usado como semente. Esses recortes limitam a cobertura
-do contrato. Como os contratos têm tamanhos diferentes, as APIs também produzem
-quantidades diferentes de casos e requisições; cada manifesto registra o número
-planejado e o executado.
+do contrato.
 
 Respostas 4xx e 5xx são resultados normais do teste. Uma campanha é válida
-quando o plano foi executado por completo, cada \texttt{case\_id} tem
-resultado, os artefatos são legíveis e a versão do alvo, a revisão da
-ferramenta e a configuração estão registradas. Se uma falha de inicialização,
-o encerramento do alvo ou uma interrupção deixar requisições sem resultado, a
-campanha é inválida: ela é guardada com a justificativa, fica fora do agregado
-e, se a causa puder ser corrigida, é substituída por uma nova campanha, com
-outro identificador.
+quando cada \texttt{case\_id} tem resultado, os artefatos são legíveis e a
+versão do alvo, a revisão da ferramenta e a configuração estão registradas.
+Uma campanha inválida é guardada com a justificativa, fica fora do agregado e
+é substituída por outra, com novo identificador.
 
 A Tabela~\ref{tab:vocabulario} define as unidades usadas nas contagens.
 
@@ -208,7 +196,7 @@ como 0, 1 e 2. O erro ordinal é a média das diferenças absolutas entre a faix
 prevista e a faixa de referência. No Meilisearch, o macro-F1 e a acurácia
 balanceada consideram apenas as classes presentes, pois a referência não teve
 famílias \texttt{HIGH}. Famílias indeterminadas são contadas à parte e ficam
-fora dessas métricas. Cada família entra uma única vez na comparação.
+fora dessas métricas.
 
 A confiabilidade de modelos de linguagem como avaliadores varia conforme a
 tarefa e a propriedade avaliada, e recomenda-se validá-los contra julgamentos
@@ -253,10 +241,6 @@ aplicação podem mudar o resultado de uma campanha. O reinício entre campanhas
 a concorrência 1, o atraso fixo e os manifestos reduzem essas diferenças, sem
 eliminar toda variação do ambiente.
 
-As cinco aplicações permitem testar o modelo fora do conjunto que o originou,
-mas não representam todas as APIs REST; as conclusões valem para as
-aplicações, os contratos, as versões e as configurações avaliados. Por fim, o
-número de famílias e sua distribuição entre \texttt{LOW}, \texttt{MEDIUM} e
-\texttt{HIGH} limitam algumas métricas, a referência de prioridade veio de
-modelos de linguagem da mesma família, a conferência humana foi feita só pelo
-autor, e o trabalho não mede cobertura de código.
+As cinco aplicações não representam todas as APIs REST. As conclusões valem
+para as aplicações, os contratos, as versões e as configurações avaliados, e o
+trabalho não mede cobertura de código.

@@ -13,10 +13,7 @@ restrições como identificação de recursos, interface uniforme, comunicação
 sem estado entre requisições e transferência de representações
 \cite{fielding2000rest}. HTTP fornece a semântica observável da interação:
 métodos expressam a intenção da requisição, enquanto códigos de status e
-cabeçalhos comunicam características da resposta \cite{rfc9110}. Uma API usar
-HTTP e JSON, portanto, não basta para demonstrar que ela satisfaz todas as
-restrições de REST; esses elementos são apenas parte da interface que um teste
-externo consegue observar.
+cabeçalhos comunicam características da resposta \cite{rfc9110}.
 
 A OpenAPI Specification (OAS) descreve APIs HTTP de forma independente de
 linguagem. Um documento pode declarar caminhos, operações, parâmetros, corpos,
@@ -45,24 +42,14 @@ geracional constrói casos a partir de um modelo, enquanto uma estratégia
 mutacional transforma casos existentes. Em APIs REST, o contrato permite
 preservar a estrutura de parâmetros e corpos ao gerar casos potencialmente
 válidos e também orientar teste negativo, no qual obrigatoriedade, tipo, faixa
-ou outra restrição é deliberadamente violada. RESTest, por exemplo, distingue
-casos nominais de casos defeituosos e explicita oráculos diferentes para
-requisições que deveriam ser aceitas ou rejeitadas
-\cite{martinlopez2020restest}; RestTestGen concretiza a mesma separação em
-estratégias nominal e de erro, com mutadores próprios
-\cite{corradini2022resttestgen}.
+ou outra restrição é deliberadamente violada.
 
 No modo \textit{black-box}, a geração e a decisão não recebem cobertura de código nem
 instrumentação interna. Contrato, configuração, requisições e respostas são as
 fontes de evidência disponíveis. Isso amplia a aplicabilidade a serviços cujo
 código não está acessível, mas limita a capacidade de explicar causas internas.
 Autenticação, estado persistente, dados realistas e dependências entre operações
-continuam sendo obstáculos relevantes \cite{golmohammadi2023rest}. RESTler
-mostra uma resposta específica a parte desse problema: infere relações
-produtor--consumidor do contrato, preserva valores obtidos nas respostas e
-usa os resultados para explorar novas sequências de requisições
-\cite{atlidakis2019restler}. Essa exploração com estado é diferente de apenas
-repetir operações isoladas.
+continuam sendo obstáculos relevantes \cite{golmohammadi2023rest}.
 
 Um oráculo de teste decide se a observação satisfaz alguma expectativa. Status
 de servidor, status não declarado, conformidade do corpo com o esquema e
@@ -75,16 +62,12 @@ de geração e oráculos, e que a incompletude dos esquemas limita a exploraçã
 \textit{black-box} \cite{golmohammadi2023rest,zhang2023openproblems}.
 
 Uma observação só é útil para análise posterior se permanecer ligada às
-condições que a produziram. RESTler associa o erro à sequência de requisições e
-agrupa achados provavelmente redundantes; Schemathesis combina redução do
-caso que falha com deduplicação de erros; e RestTestGen pode registrar em JSON
-as requisições, respostas e avaliações dos oráculos
-\cite{atlidakis2019restler,hatfielddodds2021schemathesis,corradini2022resttestgen}.
-Esses mecanismos não são idênticos, mas evidenciam três necessidades distintas:
-\emph{rastreabilidade} relaciona a observação à sua origem;
-\emph{reprodução} preserva informação suficiente para provocar novamente o
-comportamento; e \emph{deduplicação} reúne achados equivalentes para a
-triagem.
+condições que a produziram. Disso decorrem três necessidades:
+\emph{rastreabilidade}, que liga a observação à sua origem; \emph{reprodução},
+que guarda o suficiente para provocar de novo o comportamento; e
+\emph{deduplicação}, que reúne achados equivalentes para a triagem. A
+Seção~\ref{sec:relacionados} mostra como as ferramentas da área atendem a
+cada uma.
 
 Neste trabalho, divergência designa uma contradição entre resposta e contrato;
 achado é o registro dessa divergência em uma requisição. As unidades de
@@ -104,10 +87,7 @@ O sistema implementado organiza a inferência em quatro passos conceituais:
 calcula os graus de pertinência, avalia regras linguísticas, agrega as
 conclusões ativadas e desfuzzifica o conjunto resultante em um valor numérico.
 Ele adota a abordagem linguística de Mamdani, cujas regras têm a forma ``se ...
-então ...'' e mantêm consequentes \textit{fuzzy} \cite{mamdani1975}. As funções de
-pertinência, regras, operadores e o método de desfuzzificação são escolhas do
-projeto; o trabalho de Mamdani não determina os parâmetros adequados para
-este domínio.
+então ...'' e mantêm consequentes \textit{fuzzy} \cite{mamdani1975}.
 
 Na literatura de regressão, priorizar
 casos de teste significa alterar sua ordem para atingir antes um objetivo, como
@@ -120,5 +100,5 @@ merecem inspeção primeiro.
 Neste TCC, \emph{prioridade técnica} indica a ordem em que vale a pena
 examinar os achados. O FIS recebe divergências já classificadas e calcula essa
 ordem com base na requisição, na resposta e nas repetições observadas. As
-entradas e regras são escolhas do projeto, descritas na
-Seção~\ref{sec:fis} e avaliadas na Seção~\ref{sec:resultados}.
+funções de pertinência, as regras e os operadores são escolhas do projeto,
+descritas na Seção~\ref{sec:fis} e avaliadas na Seção~\ref{sec:resultados}.

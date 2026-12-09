@@ -14,7 +14,9 @@ O subconjunto implementado reconhece GET, POST, PUT, PATCH e DELETE; parâmetros
 de caminho, consulta e cabeçalho; corpos e respostas JSON; referências locais;
 e composição limitada por \texttt{allOf}. Restrições como obrigatoriedade,
 \texttt{readOnly}, enumeração, formato, padrão, tamanhos e limites numéricos são
-preservadas quando suportadas.
+preservadas quando suportadas. Outros tipos de mídia, \texttt{oneOf},
+\texttt{anyOf}, referências externas e parte das regras de serialização não
+são suportados.
 
 O gerador produz a entrada-base e o motor de mutações percorre sua estrutura
 para aplicar alterações tipadas. O construtor do plano resolve caminhos,
@@ -40,8 +42,7 @@ consolidadas em artefatos auditáveis.
 
 A execução utiliza cliente HTTP assíncrono, semáforo de concorrência, atraso e
 tempo limite configuráveis. Para cada caso são registrados URL, status, tempo,
-tamanho, corpo e erro de transporte. Os scripts de campanha preparam e
-reiniciam as aplicações e registram suas versões e configurações.
+tamanho, corpo e erro de transporte.
 
 O analisador confronta status e corpos das respostas com o contrato. Uma
 rejeição 4xx documentada e conforme ao esquema é registrada como rejeição
@@ -88,9 +89,7 @@ Os artefatos de cada campanha permitem rastrear os números do artigo até casos
 distinguir falha da aplicação, falha ambiental e campanha incompleta. As 25
 campanhas da coleta final estão publicadas no repositório do projeto, em
 \path{experiments/tcc-2026/final/},
-com os cinco contratos e suas licenças, um relatório de resultados e um arquivo
-CSV com um ID semântico por linha; só os registros de execução dos contêineres
-foram omitidos. Os artefatos incluem o comando que valida as campanhas e reproduz a
+com os contratos, as licenças e um relatório de resultados. Os artefatos incluem o comando que valida as campanhas e reproduz a
 análise sem as aplicações em execução.
 
 \subsection{Priorização \textit{Fuzzy}}\label{sec:fis}
@@ -248,13 +247,6 @@ próprio quando as entradas variam de forma contínua, como a proporção de cas
 com falha numa operação ou a recorrência de um achado entre campanhas; uma
 tabela de regras precisaria de novas faixas e linhas para representá-las.
 
-A cobertura de OpenAPI permanece parcial. Outros tipos de mídia,
-\texttt{oneOf}, \texttt{anyOf}, referências externas e parte das regras de
-serialização não são suportados. A ferramenta também não resolve dependências
-gerais entre recursos ou sequências com estado; identificadores dinâmicos podem
-apontar para recursos inexistentes. Esses limites restringem as operações
-exercitáveis e acompanham a interpretação dos resultados.
-
 \subsection{Exemplo de um Achado Rastreável}
 
 Na primeira campanha final do Spring Petclinic REST, o caso
@@ -283,10 +275,8 @@ Agrupamento & A assinatura estrita reuniu 6 achados brutos nessa campanha. \\ \h
 \end{tabular}
 \end{table}
 
-O plano registra a mutação em \path{data/execution_plan.json}; a classe e o
-FIS estão em \path{analysis/analysis_findings.json}; a assinatura e sua
-contagem estão em \path{analysis/findings_unique.json}. Esses arquivos ficam
-no diretório da campanha, sob \path{experiments/tcc-2026/final/petclinic/}.
+Esses registros ficam nos arquivos do plano, da análise e dos achados
+deduplicados da campanha, em \path{experiments/tcc-2026/final/petclinic/}.
 A mesma assinatura apareceu nas cinco campanhas. Ela reúne seis respostas
 5xx, mas a evidência continua em 0,5: a regra de recorrência vale apenas para
 casos que não deveriam ser rejeitados, e este caso enviava uma entrada
