@@ -9,18 +9,18 @@ OpenAPI, gera casos-base e mutações, executa as requisições, identifica
 divergências, agrupa achados equivalentes, atribui prioridade técnica e
 preserva os artefatos de cada campanha.
 
-Os três objetivos específicos foram cumpridos nas condições avaliadas:
+As respostas às três questões de pesquisa, nas condições avaliadas, são:
 
 \begin{itemize}
-    \item \textbf{verificar execução e completude:} as 25 campanhas da coleta final
+    \item \textbf{QP1:} sim. As 25 campanhas da coleta final
     concluíram as 7.175 requisições planejadas, e as contagens do artigo podem
     ser rastreadas até os planos, as respostas e os achados publicados;
-    \item \textbf{medir estabilidade:} 441 dos 570 IDs semânticos reapareceram nas
+    \item \textbf{QP2:} na maior parte. 441 dos 570 IDs semânticos reapareceram nas
     cinco repetições da respectiva API e 453 em pelo menos quatro. A presença
     foi completa no Petclinic REST e no Meilisearch; em VAmPI e RealWorld, a
     variação veio de dados gerados em cada campanha, e a crAPI concentrou a
     maior parte dos IDs observados uma única vez;
-    \item \textbf{medir deduplicação e avaliar prioridade:} o agrupamento reduziu 4.000
+    \item \textbf{QP3:} sim, com ressalvas na prioridade. O agrupamento reduziu 4.000
     achados brutos a 2.460 assinaturas estritas (38,5\%). Na Etapa 1, o FIS
     revisado concordou com a referência cega em 120 de 122 famílias do
     Meilisearch, contra 116 de uma classificação constante em \texttt{LOW} e
@@ -28,7 +28,7 @@ Os três objetivos específicos foram cumpridos nas condições avaliadas:
     \texttt{MEDIUM}, acertou 4, como a linha de base.
 \end{itemize}
 
-Em resposta à pergunta de pesquisa, as contribuições são o fluxo rastreável
+Em resposta à questão central, as contribuições são o fluxo rastreável
 do contrato até o achado, o agrupamento que reduz o volume para triagem e a
 prioridade \textit{fuzzy} com regras legíveis. A avaliação no Meilisearch
 mostrou que o FIS se manteve consistente com os critérios de prioridade em uma

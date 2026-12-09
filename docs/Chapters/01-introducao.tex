@@ -32,10 +32,18 @@ apresenta para a triagem de divergências em APIs REST?}
 
 O objetivo geral é implementar essa combinação e avaliá-la em APIs de código
 aberto executadas localmente. Os objetivos específicos correspondem às três
-dimensões da avaliação: (i) verificar a execução e a completude das evidências
-das divergências contratuais e comportamentais; (ii) medir a estabilidade dos
-IDs semânticos entre campanhas; e (iii) medir a redução por deduplicação e
-avaliar a coerência da prioridade técnica para triagem.
+dimensões da avaliação, e cada um deles dá origem a uma questão de pesquisa:
+
+\begin{itemize}
+    \item \textbf{QP1 (execução e completude):} a ferramenta executa todo o
+    plano gerado a partir do contrato e registra evidência rastreável de cada
+    divergência?
+    \item \textbf{QP2 (estabilidade):} os mesmos achados reaparecem quando
+    as campanhas são repetidas na mesma API?
+    \item \textbf{QP3 (deduplicação e prioridade):} a deduplicação reduz o
+    volume de achados para triagem, e a prioridade do FIS é consistente com
+    uma referência cega em uma API fora do desenvolvimento?
+\end{itemize}
 
 Quatro APIs foram utilizadas como pilotos de desenvolvimento, permitindo
 auditar a configuração inicial e formular um modelo revisado. Com as regras e
