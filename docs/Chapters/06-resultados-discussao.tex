@@ -383,7 +383,7 @@ em um campo usado como endereço ou o identificador de um pedido existente. O
 levantamento completo, com a fonte e o código de cada item, está em
 \path{experiments/tcc-2026/vulnerability-coverage/}.
 
-\subsection{Discussão e Limitações}
+\subsection{Discussão e Limitações}\label{sec:discussao}
 
 Na Etapa 1, o principal resultado foi explicar por que o modelo inicial não
 acrescentava nada ao status HTTP. A revisão passou a usar o contexto da
@@ -402,8 +402,20 @@ avaliadores humanos independentes e mais famílias \texttt{MEDIUM} e
 
 Na Etapa 2, todas as campanhas foram concluídas e a deduplicação reduziu os
 achados repetidos, mas a estabilidade variou entre aplicações. Os artefatos
-permitem conferir a análise sem os ambientes originais. Repetir a coleta, porém,
-exige reconstruir os alvos e pode produzir respostas diferentes.
+da coleta final permitem refazer a análise sem os ambientes originais. Repetir
+a coleta, porém, exige reconstruir os alvos. A imagem do RealWorld foi
+construída a partir de um \textit{commit} fixo, mas instala parte das
+dependências sem versão fixa. Com uma imagem reconstruída, o resultado é uma
+coleta nova, e não uma reexecução idêntica.
+
+As campanhas do Meilisearch da Etapa 1 não foram versionadas. As contagens da
+Seção~\ref{sec:validacao-meili} e os escores do FIS desse conjunto estão
+registrados, mas não podem ser recalculados a partir das respostas.
+Recalcular o resultado de 120 em 122 famílias com base nos dados brutos
+exigiria os planos, as respostas e os achados dessas campanhas. A mudança
+no processo é tratar cada etapa como a coleta final: versionar as campanhas no
+formato do pacote publicado e gerar por \textit{script}, a partir delas, as
+fichas das famílias e os escores.
 
 O coletor trata como protegida toda operação com algum requisito de segurança
 declarado, inclusive o requisito vazio, que em OpenAPI torna a autenticação
